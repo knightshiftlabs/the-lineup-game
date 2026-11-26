@@ -1,0 +1,36 @@
+{
+  "date": "2026-06-05",
+  "dayNum": 2,
+  "category": "Bollywood",
+  "question": "Rank these 5 Bollywood films from highest to lowest by their worldwide box office gross.",
+  "criteria": "Worldwide Box Office Gross",
+  "order": "desc",
+  "items": [
+    {
+      "name": "Dangal",
+      "value": 20240000000,
+      "display": "₹2,024 Crore"
+    },
+    {
+      "name": "Jawan",
+      "value": 11600000000,
+      "display": "₹1,160 Crore"
+    },
+    {
+      "name": "Pathaan",
+      "value": 10500000000,
+      "display": "₹1,050 Crore"
+    },
+    {
+      "name": "Bajrangi Bhaijaan",
+      "value": 9690000000,
+      "display": "₹969 Crore"
+    },
+    {
+      "name": "PK",
+      "value": 7920000000,
+      "display": "₹792 Crore"
+    }
+  ],
+  "source": "seed"
+}

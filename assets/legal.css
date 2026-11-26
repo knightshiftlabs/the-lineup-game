@@ -1,0 +1,18 @@
+/* Long-form pages: privacy, terms, status. Builds on /assets/forge.css. */
+.doc { padding-top: 16px; }
+.doc .title { font-size: clamp(2.6rem, 11vw, 3.5rem); }
+.doc .updated { color: var(--ash); font-size: var(--step--1); margin: 10px 0 26px; }
+.doc h2 { font-size: var(--step-1); font-weight: 500; margin: 34px 0 8px; letter-spacing: -.005em; }
+.doc p, .doc li { color: var(--ash); margin-bottom: 12px; max-width: 62ch; }
+.doc ul { padding-left: 20px; margin-bottom: 12px; }
+.doc strong { color: var(--paper); font-weight: 500; }
+.doc a { color: var(--accent); text-underline-offset: 3px; }
+.doc .gist { border-left: 2px solid var(--accent); padding: 2px 0 2px 16px; margin: 0 0 8px; }
+.doc .gist p { color: var(--paper); margin: 0; }
+.checks { list-style: none; padding: 0 !important; border-top: 1px solid var(--rule); margin-top: 22px; }
+.checks li { display: grid; grid-template-columns: 14px 1fr auto; align-items: center; gap: 14px; padding: 14px 2px; border-bottom: 1px solid var(--rule); margin: 0; max-width: none; color: var(--paper); }
+.checks .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--dim); }
+.checks .ok .dot { background: var(--exact); }
+.checks .bad .dot { background: var(--off); }
+.checks .warn .dot { background: var(--close); }
+.checks small { color: var(--ash); font-size: var(--step--1); text-align: right; }

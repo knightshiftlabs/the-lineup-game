@@ -1,0 +1,332 @@
+[
+ {
+  "category": "Mountains & Nature",
+  "question": "Rank these 5 mountains from highest to lowest",
+  "criteria": "Height above sea level",
+  "order": "desc",
+  "items": [
+   {
+    "name": "Mount Everest",
+    "value": 8849,
+    "display": "8,849 m"
+   },
+   {
+    "name": "Aconcagua",
+    "value": 6961,
+    "display": "6,961 m"
+   },
+   {
+    "name": "Denali",
+    "value": 6190,
+    "display": "6,190 m"
+   },
+   {
+    "name": "Mount Kilimanjaro",
+    "value": 5895,
+    "display": "5,895 m"
+   },
+   {
+    "name": "Mont Blanc",
+    "value": 4806,
+    "display": "4,806 m"
+   }
+  ]
+ },
+ {
+  "category": "Space & Planets",
+  "question": "Rank these 5 planets from largest to smallest",
+  "criteria": "Average diameter",
+  "order": "desc",
+  "items": [
+   {
+    "name": "Jupiter",
+    "value": 139822,
+    "display": "139,822 km"
+   },
+   {
+    "name": "Saturn",
+    "value": 116464,
+    "display": "116,464 km"
+   },
+   {
+    "name": "Uranus",
+    "value": 50724,
+    "display": "50,724 km"
+   },
+   {
+    "name": "Neptune",
+    "value": 49244,
+    "display": "49,244 km"
+   },
+   {
+    "name": "Earth",
+    "value": 12742,
+    "display": "12,742 km"
+   }
+  ]
+ },
+ {
+  "category": "Space & Planets",
+  "question": "Rank these 5 planets from closest to farthest from the Sun",
+  "criteria": "Average distance from the Sun",
+  "order": "asc",
+  "items": [
+   {
+    "name": "Mercury",
+    "value": 57.9,
+    "display": "57.9 million km"
+   },
+   {
+    "name": "Venus",
+    "value": 108.2,
+    "display": "108.2 million km"
+   },
+   {
+    "name": "Earth",
+    "value": 149.6,
+    "display": "149.6 million km"
+   },
+   {
+    "name": "Mars",
+    "value": 227.9,
+    "display": "227.9 million km"
+   },
+   {
+    "name": "Jupiter",
+    "value": 778.5,
+    "display": "778.5 million km"
+   }
+  ]
+ },
+ {
+  "category": "World Geography",
+  "question": "Rank these 5 countries from most to least people",
+  "criteria": "Population (UN estimate, 2024)",
+  "order": "desc",
+  "items": [
+   {
+    "name": "India",
+    "value": 1451,
+    "display": "about 1.45 billion"
+   },
+   {
+    "name": "China",
+    "value": 1419,
+    "display": "about 1.42 billion"
+   },
+   {
+    "name": "United States",
+    "value": 345,
+    "display": "about 345 million"
+   },
+   {
+    "name": "Indonesia",
+    "value": 284,
+    "display": "about 284 million"
+   },
+   {
+    "name": "Pakistan",
+    "value": 251,
+    "display": "about 251 million"
+   }
+  ]
+ },
+ {
+  "category": "Ocean & Marine Life",
+  "question": "Rank these 5 oceans from largest to smallest",
+  "criteria": "Surface area",
+  "order": "desc",
+  "items": [
+   {
+    "name": "Pacific Ocean",
+    "value": 165.25,
+    "display": "165.25 million km²"
+   },
+   {
+    "name": "Atlantic Ocean",
+    "value": 106.46,
+    "display": "106.46 million km²"
+   },
+   {
+    "name": "Indian Ocean",
+    "value": 70.56,
+    "display": "70.56 million km²"
+   },
+   {
+    "name": "Southern Ocean",
+    "value": 21.96,
+    "display": "21.96 million km²"
+   },
+   {
+    "name": "Arctic Ocean",
+    "value": 15.56,
+    "display": "15.56 million km²"
+   }
+  ]
+ },
+ {
+  "category": "Architecture",
+  "question": "Rank these 5 structures from tallest to shortest",
+  "criteria": "Height to the highest point",
+  "order": "desc",
+  "items": [
+   {
+    "name": "Burj Khalifa",
+    "value": 828,
+    "display": "828 m"
+   },
+   {
+    "name": "Shanghai Tower",
+    "value": 632,
+    "display": "632 m"
+   },
+   {
+    "name": "Taipei 101",
+    "value": 508,
+    "display": "508 m"
+   },
+   {
+    "name": "Empire State Building",
+    "value": 443,
+    "display": "443 m"
+   },
+   {
+    "name": "Eiffel Tower",
+    "value": 330,
+    "display": "330 m"
+   }
+  ]
+ },
+ {
+  "category": "Famous Landmarks",
+  "question": "Rank these 5 landmarks from oldest to newest",
+  "criteria": "Year completed",
+  "order": "asc",
+  "items": [
+   {
+    "name": "Great Pyramid of Giza",
+    "value": -2560,
+    "display": "c. 2560 BC"
+   },
+   {
+    "name": "Colosseum",
+    "value": 80,
+    "display": "AD 80"
+   },
+   {
+    "name": "Taj Mahal",
+    "value": 1653,
+    "display": "1653"
+   },
+   {
+    "name": "Eiffel Tower",
+    "value": 1889,
+    "display": "1889"
+   },
+   {
+    "name": "Burj Khalifa",
+    "value": 2010,
+    "display": "2010"
+   }
+  ]
+ },
+ {
+  "category": "Speed & Motion",
+  "question": "Rank these 5 animals from fastest to slowest",
+  "criteria": "Top speed",
+  "order": "desc",
+  "items": [
+   {
+    "name": "Peregrine falcon",
+    "value": 389,
+    "display": "about 389 km/h (diving)"
+   },
+   {
+    "name": "Cheetah",
+    "value": 104,
+    "display": "about 104 km/h"
+   },
+   {
+    "name": "Lion",
+    "value": 80,
+    "display": "about 80 km/h"
+   },
+   {
+    "name": "African elephant",
+    "value": 40,
+    "display": "about 40 km/h"
+   },
+   {
+    "name": "Galápagos tortoise",
+    "value": 0.3,
+    "display": "about 0.3 km/h"
+   }
+  ]
+ },
+ {
+  "category": "World Geography",
+  "question": "Rank these 5 countries from largest to smallest",
+  "criteria": "Total area",
+  "order": "desc",
+  "items": [
+   {
+    "name": "Russia",
+    "value": 17.1,
+    "display": "17.1 million km²"
+   },
+   {
+    "name": "Canada",
+    "value": 9.98,
+    "display": "9.98 million km²"
+   },
+   {
+    "name": "United States",
+    "value": 9.83,
+    "display": "9.83 million km²"
+   },
+   {
+    "name": "China",
+    "value": 9.6,
+    "display": "9.6 million km²"
+   },
+   {
+    "name": "Brazil",
+    "value": 8.52,
+    "display": "8.52 million km²"
+   }
+  ]
+ },
+ {
+  "category": "Technology",
+  "question": "Rank these 5 inventions from oldest to newest",
+  "criteria": "Year introduced",
+  "order": "asc",
+  "items": [
+   {
+    "name": "Printing press",
+    "value": 1440,
+    "display": "c. 1440"
+   },
+   {
+    "name": "Telephone",
+    "value": 1876,
+    "display": "1876"
+   },
+   {
+    "name": "Airplane",
+    "value": 1903,
+    "display": "1903"
+   },
+   {
+    "name": "World Wide Web",
+    "value": 1989,
+    "display": "1989"
+   },
+   {
+    "name": "iPhone",
+    "value": 2007,
+    "display": "2007"
+   }
+  ]
+ }
+]

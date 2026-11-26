@@ -1,0 +1,70 @@
+# Makes The Lineup's daily puzzles ahead of time and commits them to the repo.
+#
+# Runs every 3 hours. Each run does nothing if today and the next two days (UTC) already have a puzzle,
+# so most runs finish in seconds with no commit. If generation fails, the run is marked failed (GitHub emails
+# the repository owner) and, for today and tomorrow, a backup puzzle is committed so the game never has a blank day.
+#
+# Needs one repository secret:  GEMINI_API_KEY   (Settings -> Secrets and variables -> Actions -> New repository secret)
+# Optional repository variable: GEMINI_MODEL     (a model name to try first, e.g. when Google retires one)
+name: Daily puzzle
+
+on:
+  schedule:
+    - cron: "7 */3 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: daily-puzzle
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Make missing puzzles
+        id: gen
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: node scripts/generate-lineup.mjs
+
+      - name: Commit new puzzles
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lineup/puzzles
+          if git diff --cached --quiet; then
+            echo "nothing new"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Add daily puzzles"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Pushes made with the built-in token do not always start a GitHub Pages build by themselves. Ask for one.
+      - name: Publish the site
+        if: steps.commit.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+
+      - name: Report a generation failure
+        if: steps.gen.outcome == 'failure'
+        run: |
+          echo "Puzzle generation failed. A backup puzzle was committed if one was needed. See the 'Make missing puzzles' step."
+          exit 1

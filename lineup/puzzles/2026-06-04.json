@@ -1,0 +1,36 @@
+{
+  "date": "2026-06-04",
+  "dayNum": 1,
+  "category": "Vehicles",
+  "question": "Rank these 5 vehicles from highest to lowest by their Curb Weight",
+  "criteria": "Curb Weight (unladen vehicle weight)",
+  "order": "desc",
+  "items": [
+    {
+      "name": "Ford F-150 (Crew Cab)",
+      "value": 2200,
+      "display": "2,200 kg"
+    },
+    {
+      "name": "Bugatti Chiron Super Sport 300+",
+      "value": 1995,
+      "display": "1,995 kg"
+    },
+    {
+      "name": "Tesla Model 3 Long Range",
+      "value": 1847,
+      "display": "1,847 kg"
+    },
+    {
+      "name": "Honda Civic Sedan",
+      "value": 1330,
+      "display": "1,330 kg"
+    },
+    {
+      "name": "Mazda MX-5 Miata",
+      "value": 1060,
+      "display": "1,060 kg"
+    }
+  ],
+  "source": "seed"
+}

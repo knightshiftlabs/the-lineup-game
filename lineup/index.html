@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Lineup · The Game Forge</title>
+<meta name="description" content="Five things, one correct order, a new puzzle every day. Drag them into place and see how close you got.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; img-src 'self' data:; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="theme-color" content="#0b0d12">
+<link rel="canonical" href="https://thegameforge.win/lineup/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Game Forge">
+<meta property="og:title" content="The Lineup">
+<meta property="og:description" content="Five things, one correct order, a new puzzle every day.">
+<meta property="og:url" content="https://thegameforge.win/lineup/">
+<meta property="og:image" content="https://thegameforge.win/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/lineup/mark-icon.svg">
+<link rel="manifest" href="/manifest.json">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/forge.css">
+<link rel="stylesheet" href="/lineup/lineup.css">
+<script src="/lineup/boot.js"></script>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <a class="brand" href="/" aria-label="The Game Forge, all games">
+      <img class="brand-mark" src="/assets/mark.svg" alt="" width="28" height="27">
+      <span class="brand-name">The Game Forge</span>
+    </a>
+    <div class="top-actions">
+      <button class="icon-btn" id="sound-btn" type="button" aria-pressed="false" aria-label="Sound effects">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+      </button>
+      <button class="icon-btn" id="help-btn" type="button" aria-label="How to play" aria-expanded="false" aria-controls="help">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.8M12 16.8v.1"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="play" aria-labelledby="q">
+      <div class="meta">
+        <div class="game-head"><img class="game-mark-sm" src="/lineup/mark.svg" alt="" width="40" height="40"><h1 class="title" id="title">The Lineup</h1></div>
+        <p class="meta-line"><span id="daynum"></span><span id="category"></span></p>
+      </div>
+
+      <div class="stats" id="stats" hidden>
+        <div><b id="st-streak">0</b><span>Streak</span></div>
+        <div><b id="st-played">0</b><span>Played</span></div>
+        <div><b id="st-best">0</b><span>Best</span></div>
+      </div>
+
+      <div class="help" id="help" hidden>
+        <p>Five things, one correct order. Drag them (or pick one up with Space and use the arrow keys) until you think the order is right, then lock it in. Green means the right place, yellow means one place away, red means further off.</p>
+      </div>
+
+      <h2 class="question" id="q" aria-live="polite">Loading today's lineup</h2>
+      <p class="hint" id="hint"></p>
+
+      <div class="board-wrap">
+        <p class="end-label top-label" id="top-label" aria-hidden="true"></p>
+        <ol class="board" id="board" aria-labelledby="q" aria-describedby="hint"></ol>
+        <p class="end-label bottom-label" id="bottom-label" aria-hidden="true"></p>
+        <div class="skeleton" id="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="panel error" id="error" role="alert" hidden>
+        <p id="error-text">We couldn't load today's lineup.</p>
+        <button class="btn btn-quiet" id="retry" type="button">Try again</button>
+      </div>
+
+      <button class="btn btn-primary" id="lock" type="button" disabled>Lock it in</button>
+
+      <section class="result" id="result" aria-live="polite" hidden>
+        <div class="score-row">
+          <div class="pips" id="pips" aria-hidden="true"></div>
+          <p class="score-text" id="score-text"></p>
+          <p class="score-msg" id="score-msg"></p>
+        </div>
+        <div class="share-row">
+          <button class="btn btn-primary" id="share" type="button">Share your result</button>
+        </div>
+        <p class="next" id="next"></p>
+      </section>
+
+      <button class="btn btn-quiet practice-btn" id="practice-btn" type="button" hidden>Play past lineups</button>
+    </section>
+
+    <section id="practice" aria-labelledby="practice-title" hidden>
+      <h2 class="title" id="practice-title">Past lineups</h2>
+      <p class="lede">Every puzzle we've run. Playing these doesn't change your streak.</p>
+      <ul class="archive" id="archive"></ul>
+      <button class="btn btn-quiet" id="back" type="button">Back to today</button>
+    </section>
+  </main>
+
+  <div class="sr" id="announcer" role="status" aria-live="assertive"></div>
+
+  <footer class="foot">
+    <a href="/">All games</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/terms.html">Terms</a>
+    <a href="/status.html">Status</a>
+    <a href="mailto:hello@thegameforge.win">Contact</a>
+    <a href="https://github.com/knightshiftlabs/the-lineup-game">Source</a>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/lineup/app.js"></script>
+</body>
+</html>

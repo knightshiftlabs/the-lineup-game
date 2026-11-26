@@ -1,32 +1,64 @@
-const CACHE = 'lineup-v1';
-const ASSETS = ['/', '/index.html'];
+// The Game Forge service worker.
+// Pages, scripts and puzzles: network first (asking the server whether the saved copy is current), so an update or a new
+// puzzle reaches players straight away. The saved copy is only a fallback when the player is offline.
+// Fonts: saved copy first (they never change). Anything on another website is not touched here at all.
+const CACHE = 'forge-v1';
+const SHELL = [
+  '/', '/lineup/', '/privacy.html', '/terms.html', '/status.html',
+  '/assets/forge.css', '/assets/forge.js', '/assets/hub.css', '/assets/hub.js', '/assets/legal.css', '/assets/status.js', '/assets/mark.svg',
+  '/lineup/lineup.css', '/lineup/boot.js', '/lineup/app.js', '/lineup/board.js', '/lineup/scoring.js', '/lineup/sound.js',
+  '/lineup/mark.svg', '/lineup/data/fallback.json',
+  '/fonts/fonts.css', '/fonts/inter-latin-400-normal.woff2', '/fonts/inter-latin-500-normal.woff2', '/fonts/inter-latin-600-normal.woff2',
+  '/fonts/sora-latin-600-normal.woff2', '/fonts/sora-latin-700-normal.woff2',
+];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
+  e.waitUntil(
+    caches.open(CACHE)
+      // one missing file must never block an update, so each is saved on its own
+      .then(c => Promise.all(SHELL.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {}))))
+  );
   self.skipWaiting();
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys =>
-    Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
-  ));
-  self.clients.claim();
+  e.waitUntil((async () => {
+    const keys = await caches.keys();
+    const old = keys.filter(k => k !== CACHE);
+    await Promise.all(old.map(k => caches.delete(k)));
+    await self.clients.claim();
+    // Players who still have the previous version open get the new one now, once.
+    if (old.length > 0) {
+      const open = await self.clients.matchAll({ type: 'window' });
+      open.forEach(c => { try { c.navigate(c.url); } catch (err) {} });
+    }
+  })());
 });
 
 self.addEventListener('fetch', e => {
-  const url = new URL(e.request.url);
-  // Always fetch puzzle/stats from network
-  if (url.hostname.includes('workers.dev') || url.hostname.includes('clerk')) {
-    return e.respondWith(fetch(e.request));
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (url.pathname.startsWith('/fonts/')) {
+    e.respondWith(
+      caches.match(req).then(hit => hit || fetch(req).then(res => {
+        if (res.ok && res.type === 'basic') { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+        return res;
+      }))
+    );
+    return;
   }
-  // Cache-first for static assets
+
   e.respondWith(
-    caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
-      if (res.ok) {
-        const clone = res.clone();
-        caches.open(CACHE).then(c => c.put(e.request, clone));
-      }
+    fetch(req, { cache: 'no-cache' }).then(res => {
+      if (res.ok && res.type === 'basic') { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
       return res;
-    }))
+    }).catch(() =>
+      caches.match(req).then(hit => hit || (req.mode === 'navigate'
+        ? caches.match(url.pathname.startsWith('/lineup') ? '/lineup/' : '/')
+        : Response.error()))
+    )
   );
 });

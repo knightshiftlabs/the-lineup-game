@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-28",
+  "dayNum": 178,
+  "category": "World Geography",
+  "question": "Rank these 5 countries from largest to smallest",
+  "criteria": "Total area",
+  "order": "desc",
+  "items": [
+    {
+      "name": "Russia",
+      "value": 17.1,
+      "display": "17.1 million km²"
+    },
+    {
+      "name": "Canada",
+      "value": 9.98,
+      "display": "9.98 million km²"
+    },
+    {
+      "name": "United States",
+      "value": 9.83,
+      "display": "9.83 million km²"
+    },
+    {
+      "name": "China",
+      "value": 9.6,
+      "display": "9.6 million km²"
+    },
+    {
+      "name": "Brazil",
+      "value": 8.52,
+      "display": "8.52 million km²"
+    }
+  ],
+  "source": "fallback"
+}

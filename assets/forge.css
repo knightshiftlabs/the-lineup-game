@@ -1,0 +1,109 @@
+/* The Game Forge: shared look for every page on the site.
+   One set of tokens, Sora for titles and numerals, Inter for everything else. Orange belongs to The Game Forge; each game sets its own --accent. */
+
+:root {
+  --ink: #0b0d12;          /* page */
+  --ink-2: #121722;        /* surfaces */
+  --ink-3: #1a2230;        /* raised surfaces, hover */
+  --rule: #293344;         /* hairlines */
+  --paper: #f4f5f8;        /* main text */
+  --ash: #a0aabb;          /* secondary text */
+  --dim: #697589;          /* decorative only, never for small text */
+  --forge: #ff8655;        /* The Game Forge */
+  --accent: var(--forge);  /* the current game overrides this */
+  --accent-ink: #10131c;   /* text on accent */
+  --exact: #b5e36a;
+  --close: #f2c14e;
+  --off: #ff6b6b;
+
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --spring: cubic-bezier(.34, 1.4, .64, 1);
+
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --display: 'Sora', 'Inter', system-ui, sans-serif;
+
+  --step--1: .8125rem;   /* 13 */
+  --step-0: 1rem;        /* 16 */
+  --step-1: 1.1875rem;   /* 19 */
+  --step-2: 1.5rem;      /* 24 */
+  --step-3: 1.875rem;    /* 30 */
+  --radius: 14px;
+
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; background: var(--ink); }
+body {
+  min-height: 100vh; min-height: 100dvh;
+  background: var(--ink); color: var(--paper);
+  font-family: var(--font); font-size: var(--step-0); line-height: 1.55; font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+.shell { width: 100%; max-width: 480px; margin: 0 auto; padding: 0 20px 48px; }
+
+/* ── header ── */
+.top { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; view-transition-name: brand; }
+.brand-mark { width: 28px; height: 27px; flex: none; }
+.brand-name { font-family: var(--display); font-weight: 700; font-size: 1rem; letter-spacing: -.01em; line-height: 1; }
+.top-actions { display: flex; align-items: center; gap: 4px; }
+.icon-btn {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--ash);
+  transition: color .15s, background .15s;
+}
+.icon-btn:hover { color: var(--paper); background: var(--ink-2); }
+.icon-btn svg { width: 22px; height: 22px; }
+
+/* ── type ── */
+.title { font-family: var(--display); font-weight: 700; font-size: clamp(2.25rem, 10vw, 3rem); line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
+.lede { color: var(--ash); max-width: 34ch; }
+.muted { color: var(--ash); }
+.small { font-size: var(--step--1); }
+
+/* ── buttons ── */
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 56px; padding: 0 22px;
+  border-radius: var(--radius); font-weight: 600; font-size: var(--step-0); text-decoration: none;
+  transition: transform .18s var(--spring), filter .15s, background .15s, border-color .15s, opacity .2s;
+  -webkit-user-select: none; user-select: none;
+}
+.btn:active { transform: scale(.975); }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { filter: brightness(1.07); }
+.btn-primary:disabled { opacity: .4; cursor: default; filter: none; transform: none; }
+.btn-quiet { border: 1px solid var(--rule); color: var(--paper); min-height: 48px; font-size: var(--step-0); }
+.btn-quiet:hover { background: var(--ink-2); border-color: #3a475c; }
+
+/* ── toast ── */
+.toast {
+  position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 50;
+  transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+  background: var(--paper); color: var(--ink); padding: 11px 18px; border-radius: 999px; font-weight: 500; font-size: .9375rem;
+  transition: opacity .2s, transform .3s var(--spring);
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ── footer ── */
+.foot { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: var(--step--1); }
+.foot a { color: var(--ash); text-decoration: none; padding: 6px 0; }
+.foot a:hover { color: var(--paper); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── visually hidden, for screen readers ── */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ── smooth moves between pages and between views (where the browser supports it) ── */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .24s; animation-timing-function: var(--ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  @view-transition { navigation: none; }
+}
