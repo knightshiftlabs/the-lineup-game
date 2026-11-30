@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-01",
+  "dayNum": 181,
+  "category": "Space & Planets",
+  "question": "Rank these 5 planets from largest to smallest",
+  "criteria": "Average diameter",
+  "order": "desc",
+  "items": [
+    {
+      "name": "Jupiter",
+      "value": 139822,
+      "display": "139,822 km"
+    },
+    {
+      "name": "Saturn",
+      "value": 116464,
+      "display": "116,464 km"
+    },
+    {
+      "name": "Uranus",
+      "value": 50724,
+      "display": "50,724 km"
+    },
+    {
+      "name": "Neptune",
+      "value": 49244,
+      "display": "49,244 km"
+    },
+    {
+      "name": "Earth",
+      "value": 12742,
+      "display": "12,742 km"
+    }
+  ],
+  "source": "fallback"
+}
