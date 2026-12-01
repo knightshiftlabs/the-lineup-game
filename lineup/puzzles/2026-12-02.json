@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-02",
+  "dayNum": 182,
+  "category": "Space & Planets",
+  "question": "Rank these 5 planets from closest to farthest from the Sun",
+  "criteria": "Average distance from the Sun",
+  "order": "asc",
+  "items": [
+    {
+      "name": "Mercury",
+      "value": 57.9,
+      "display": "57.9 million km"
+    },
+    {
+      "name": "Venus",
+      "value": 108.2,
+      "display": "108.2 million km"
+    },
+    {
+      "name": "Earth",
+      "value": 149.6,
+      "display": "149.6 million km"
+    },
+    {
+      "name": "Mars",
+      "value": 227.9,
+      "display": "227.9 million km"
+    },
+    {
+      "name": "Jupiter",
+      "value": 778.5,
+      "display": "778.5 million km"
+    }
+  ],
+  "source": "fallback"
+}
