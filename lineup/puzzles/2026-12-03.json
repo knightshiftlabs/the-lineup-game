@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-03",
+  "dayNum": 183,
+  "category": "World Geography",
+  "question": "Rank these 5 countries from most to least people",
+  "criteria": "Population (UN estimate, 2024)",
+  "order": "desc",
+  "items": [
+    {
+      "name": "India",
+      "value": 1451,
+      "display": "about 1.45 billion"
+    },
+    {
+      "name": "China",
+      "value": 1419,
+      "display": "about 1.42 billion"
+    },
+    {
+      "name": "United States",
+      "value": 345,
+      "display": "about 345 million"
+    },
+    {
+      "name": "Indonesia",
+      "value": 284,
+      "display": "about 284 million"
+    },
+    {
+      "name": "Pakistan",
+      "value": 251,
+      "display": "about 251 million"
+    }
+  ],
+  "source": "fallback"
+}
