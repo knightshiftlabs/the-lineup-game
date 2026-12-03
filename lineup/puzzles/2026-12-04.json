@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-04",
+  "dayNum": 184,
+  "category": "Ocean & Marine Life",
+  "question": "Rank these 5 oceans from largest to smallest",
+  "criteria": "Surface area",
+  "order": "desc",
+  "items": [
+    {
+      "name": "Pacific Ocean",
+      "value": 165.25,
+      "display": "165.25 million km²"
+    },
+    {
+      "name": "Atlantic Ocean",
+      "value": 106.46,
+      "display": "106.46 million km²"
+    },
+    {
+      "name": "Indian Ocean",
+      "value": 70.56,
+      "display": "70.56 million km²"
+    },
+    {
+      "name": "Southern Ocean",
+      "value": 21.96,
+      "display": "21.96 million km²"
+    },
+    {
+      "name": "Arctic Ocean",
+      "value": 15.56,
+      "display": "15.56 million km²"
+    }
+  ],
+  "source": "fallback"
+}
