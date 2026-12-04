@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-05",
+  "dayNum": 185,
+  "category": "Architecture",
+  "question": "Rank these 5 structures from tallest to shortest",
+  "criteria": "Height to the highest point",
+  "order": "desc",
+  "items": [
+    {
+      "name": "Burj Khalifa",
+      "value": 828,
+      "display": "828 m"
+    },
+    {
+      "name": "Shanghai Tower",
+      "value": 632,
+      "display": "632 m"
+    },
+    {
+      "name": "Taipei 101",
+      "value": 508,
+      "display": "508 m"
+    },
+    {
+      "name": "Empire State Building",
+      "value": 443,
+      "display": "443 m"
+    },
+    {
+      "name": "Eiffel Tower",
+      "value": 330,
+      "display": "330 m"
+    }
+  ],
+  "source": "fallback"
+}
