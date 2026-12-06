@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-07",
+  "dayNum": 187,
+  "category": "Speed & Motion",
+  "question": "Rank these 5 animals from fastest to slowest",
+  "criteria": "Top speed",
+  "order": "desc",
+  "items": [
+    {
+      "name": "Peregrine falcon",
+      "value": 389,
+      "display": "about 389 km/h (diving)"
+    },
+    {
+      "name": "Cheetah",
+      "value": 104,
+      "display": "about 104 km/h"
+    },
+    {
+      "name": "Lion",
+      "value": 80,
+      "display": "about 80 km/h"
+    },
+    {
+      "name": "African elephant",
+      "value": 40,
+      "display": "about 40 km/h"
+    },
+    {
+      "name": "Galápagos tortoise",
+      "value": 0.3,
+      "display": "about 0.3 km/h"
+    }
+  ],
+  "source": "fallback"
+}
