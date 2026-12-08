@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-09",
+  "dayNum": 189,
+  "category": "Technology",
+  "question": "Rank these 5 inventions from oldest to newest",
+  "criteria": "Year introduced",
+  "order": "asc",
+  "items": [
+    {
+      "name": "Printing press",
+      "value": 1440,
+      "display": "c. 1440"
+    },
+    {
+      "name": "Telephone",
+      "value": 1876,
+      "display": "1876"
+    },
+    {
+      "name": "Airplane",
+      "value": 1903,
+      "display": "1903"
+    },
+    {
+      "name": "World Wide Web",
+      "value": 1989,
+      "display": "1989"
+    },
+    {
+      "name": "iPhone",
+      "value": 2007,
+      "display": "2007"
+    }
+  ],
+  "source": "fallback"
+}
