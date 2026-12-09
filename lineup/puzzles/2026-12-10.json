@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-10",
+  "dayNum": 190,
+  "category": "Mountains & Nature",
+  "question": "Rank these 5 mountains from highest to lowest",
+  "criteria": "Height above sea level",
+  "order": "desc",
+  "items": [
+    {
+      "name": "Mount Everest",
+      "value": 8849,
+      "display": "8,849 m"
+    },
+    {
+      "name": "Aconcagua",
+      "value": 6961,
+      "display": "6,961 m"
+    },
+    {
+      "name": "Denali",
+      "value": 6190,
+      "display": "6,190 m"
+    },
+    {
+      "name": "Mount Kilimanjaro",
+      "value": 5895,
+      "display": "5,895 m"
+    },
+    {
+      "name": "Mont Blanc",
+      "value": 4806,
+      "display": "4,806 m"
+    }
+  ],
+  "source": "fallback"
+}
