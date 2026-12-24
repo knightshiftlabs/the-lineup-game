@@ -6,7 +6,9 @@
 <title>The Lineup · The Game Forge</title>
 <meta name="description" content="Five things, one correct order, a new puzzle every day. Drag them into place and see how close you got.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; img-src 'self' data:; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<meta name="theme-color" content="#0b0d12">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
 <link rel="canonical" href="https://thegameforge.win/lineup/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Game Forge">
@@ -17,11 +19,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/lineup/mark-icon.svg">
 <link rel="manifest" href="/manifest.json">
-<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/forge.css">
-<link rel="stylesheet" href="/lineup/lineup.css">
-<script src="/lineup/boot.js"></script>
+<link rel="stylesheet" href="/fonts/fonts.css?v=3">
+<link rel="stylesheet" href="/assets/forge.css?v=3">
+<link rel="stylesheet" href="/lineup/lineup.css?v=3">
+<script src="/lineup/boot.js?v=3"></script>
 </head>
 <body>
 <div class="shell">
@@ -54,7 +55,7 @@
       </div>
 
       <div class="help" id="help" hidden>
-        <p>Five things, one correct order. Drag them (or pick one up with Space and use the arrow keys) until you think the order is right, then lock it in. Green means the right place, yellow means one place away, red means further off.</p>
+        <p>Drag the five into order, then lock it in. Green is the right place, yellow is one place away, red is further off. On a keyboard, use Space and the arrow keys.</p>
       </div>
 
       <h2 class="question" id="q" aria-live="polite">Loading today's lineup</h2>
@@ -109,6 +110,6 @@
   </footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script type="module" src="/lineup/app.js"></script>
+<script type="module" src="/lineup/app.js?v=3"></script>
 </body>
 </html>

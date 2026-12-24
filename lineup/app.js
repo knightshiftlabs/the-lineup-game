@@ -1,8 +1,8 @@
 // The Lineup: loads today's puzzle for the player's own date, runs the game, keeps stats on this device only.
-import { localDate, addDays, dayNumber, store, toast, swap, reducedMotion, registerOffline, LINEUP_STATS_KEY } from "/assets/forge.js";
-import { grade, shareText, summary, resultMessage, liveStreak, recordGame, untilMidnight, cleanPuzzle, correctOrderOf, shuffleUnsolved } from "./scoring.js";
-import { Board } from "./board.js";
-import * as sound from "./sound.js";
+import { localDate, addDays, dayNumber, store, toast, swap, reducedMotion, registerOffline, LINEUP_STATS_KEY } from "/assets/forge.js?v=3";
+import { grade, shareText, summary, resultMessage, liveStreak, recordGame, untilMidnight, cleanPuzzle, correctOrderOf, shuffleUnsolved } from "./scoring.js?v=3";
+import { Board } from "./board.js?v=3";
+import * as sound from "./sound.js?v=3";
 
 const $ = id => document.getElementById(id);
 const el = {

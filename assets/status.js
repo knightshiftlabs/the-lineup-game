@@ -1,5 +1,5 @@
 // Checks that the puzzle files the games need are really there. Runs in the visitor's browser, against this same site.
-import { localDate, addDays } from "/assets/forge.js";
+import { localDate, addDays } from "/assets/forge.js?v=3";
 
 const list = document.getElementById("checks");
 const row = (state, label, note) => {
@@ -26,7 +26,7 @@ try {
 } catch { results.push(row("bad", "Past lineups", "Unavailable")); }
 
 try {
-  const { today: chaiDay, plan, ROUNDS } = await import("/cutting-chai/daily.js");
+  const { today: chaiDay, plan, ROUNDS } = await import("/cutting-chai/daily.js?v=3");
   const n = chaiDay(), ok = plan(n).length === ROUNDS && (await fetch("/cutting-chai/game.js", { cache: "no-store" })).ok;
   results.push(row(ok ? "ok" : "bad", "Cutting Chai", ok ? `Chai #${n} ready` : "Looks wrong"));
 } catch { results.push(row("bad", "Cutting Chai", "Unavailable")); }

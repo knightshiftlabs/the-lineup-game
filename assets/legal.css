@@ -1,18 +1,21 @@
 /* Long-form pages: privacy, terms, status. Builds on /assets/forge.css. */
-.doc { padding-top: 16px; }
-.doc .title { font-size: clamp(2.6rem, 11vw, 3.5rem); }
-.doc .updated { color: var(--ash); font-size: var(--step--1); margin: 10px 0 26px; }
-.doc h2 { font-size: var(--step-1); font-weight: 500; margin: 34px 0 8px; letter-spacing: -.005em; }
-.doc p, .doc li { color: var(--ash); margin-bottom: 12px; max-width: 62ch; }
+.shell { max-width: 700px; }
+.doc { padding-top: 44px; }
+.doc .title { font-size: clamp(2.5rem, 9vw, 3.5rem); }
+.doc .updated { color: var(--ash); font-size: .9375rem; margin: 10px 0 26px; }
+.doc h2 { font-size: 1.375rem; font-weight: 600; line-height: 1.2; margin: 40px 0 8px; letter-spacing: -.022em; }
+.doc p, .doc li { color: var(--ash); margin-bottom: 12px; }
 .doc ul { padding-left: 20px; margin-bottom: 12px; }
-.doc strong { color: var(--paper); font-weight: 500; }
+.doc strong { color: var(--paper); font-weight: 600; }
 .doc a { color: var(--accent); text-underline-offset: 3px; }
-.doc .gist { border-left: 2px solid var(--accent); padding: 2px 0 2px 16px; margin: 0 0 8px; }
+.doc .gist { background: var(--ink-2); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--lift-1); }
 .doc .gist p { color: var(--paper); margin: 0; }
-.checks { list-style: none; padding: 0 !important; border-top: 1px solid var(--rule); margin-top: 22px; }
-.checks li { display: grid; grid-template-columns: 14px 1fr auto; align-items: center; gap: 14px; padding: 14px 2px; border-bottom: 1px solid var(--rule); margin: 0; max-width: none; color: var(--paper); }
+.checks { list-style: none; padding: 0 20px !important; margin: 20px 0 !important; background: var(--ink-2); border-radius: var(--radius); box-shadow: var(--lift-1); }
+.checks:empty { display: none; }
+.checks li { display: grid; grid-template-columns: 10px 1fr auto; align-items: center; gap: 14px; padding: 15px 0; margin: 0; color: var(--paper); }
+.checks li + li { border-top: 1px solid var(--rule); }
 .checks .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--dim); }
-.checks .ok .dot { background: var(--exact); }
-.checks .bad .dot { background: var(--off); }
-.checks .warn .dot { background: var(--close); }
-.checks small { color: var(--ash); font-size: var(--step--1); text-align: right; }
+.checks .ok .dot { background: var(--exact-fill); }
+.checks .bad .dot { background: var(--off-fill); }
+.checks .warn .dot { background: var(--close-fill); }
+.checks small { color: var(--ash); font-size: .9375rem; text-align: right; }

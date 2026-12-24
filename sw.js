@@ -2,15 +2,15 @@
 // Pages, scripts and puzzles: network first (asking the server whether the saved copy is current), so an update or a new
 // puzzle reaches players straight away. The saved copy is only a fallback when the player is offline.
 // Fonts: saved copy first (they never change). Anything on another website is not touched here at all.
-const CACHE = 'forge-v2';
+const CACHE = 'forge-v3';
 const SHELL = [
   '/', '/lineup/', '/privacy.html', '/terms.html', '/status.html',
-  '/assets/forge.css', '/assets/forge.js', '/assets/hub.css', '/assets/hub.js', '/assets/legal.css', '/assets/status.js', '/assets/mark.svg',
-  '/lineup/lineup.css', '/lineup/boot.js', '/lineup/app.js', '/lineup/board.js', '/lineup/scoring.js', '/lineup/sound.js',
+  '/assets/forge.css?v=3', '/assets/forge.js?v=3', '/assets/hub.css?v=3', '/assets/hub.js?v=3', '/assets/legal.css?v=3', '/assets/status.js?v=3', '/assets/mark.svg',
+  '/lineup/lineup.css?v=3', '/lineup/boot.js?v=3', '/lineup/app.js?v=3', '/lineup/board.js?v=3', '/lineup/scoring.js?v=3', '/lineup/sound.js?v=3',
   '/lineup/mark.svg', '/lineup/data/fallback.json',
-  '/cutting-chai/', '/cutting-chai/chai.css', '/cutting-chai/game.js', '/cutting-chai/daily.js', '/cutting-chai/mark-icon.svg',
-  '/fonts/baloo-2-latin.woff2', '/fonts/fonts.css', '/fonts/inter-latin-400-normal.woff2', '/fonts/inter-latin-500-normal.woff2', '/fonts/inter-latin-600-normal.woff2',
-  '/fonts/sora-latin-600-normal.woff2', '/fonts/sora-latin-700-normal.woff2',
+  '/cutting-chai/', '/cutting-chai/chai.css?v=3', '/cutting-chai/game.js?v=3', '/cutting-chai/daily.js?v=3', '/cutting-chai/mark-icon.svg',
+  '/fonts/fonts.css?v=3', '/fonts/inter-latin-400-normal.woff2', '/fonts/inter-latin-500-normal.woff2', '/fonts/inter-latin-600-normal.woff2',
+  '/fonts/inter-latin-700-normal.woff2', '/assets/art-lineup.jpg', '/assets/art-chai.jpg', '/lineup/mark-icon.svg',
 ];
 
 self.addEventListener('install', e => {
