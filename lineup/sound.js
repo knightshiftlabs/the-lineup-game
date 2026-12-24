@@ -1,10 +1,10 @@
-// Small sound effects made with the browser's own audio. Off until the player switches it on (remembered on the device).
+// Small sound effects made with the browser's own audio. The player's choice is remembered on the device.
 import { store } from "/assets/forge.js?v=3";
 
 const KEY = "forge_sound";
 let ctx = null;
 
-export const soundOn = () => store.get(KEY, false) === true;
+export const soundOn = () => store.get(KEY, true) !== false;
 export function setSound(on) { store.set(KEY, !!on); if (on) { audio(); tick(); } }
 
 function audio() {
@@ -27,6 +27,12 @@ function beep(freq, dur, { type = "sine", gain = 0.06, at = 0, slide = 0 } = {})
 }
 
 export const tick = () => beep(620, 0.05, { type: "triangle", gain: 0.05 });
+// one note per spot, higher towards the top
+const NOTE = [784, 659, 587, 494, 392];
+export function place(i) { beep(NOTE[i], .22, { type: "triangle", gain: .08 }); beep(130, .09, { gain: .09, slide: -50 }); }
+export const arrive = () => { beep(330, .08, { gain: .035 }); beep(440, .1, { at: .07, gain: .035 }); };
+export const right = i => { beep(NOTE[i], .2, { type: "triangle", gain: .07 }); beep(NOTE[i] * 1.5, .32, { type: "triangle", at: .07, gain: .06 }); };
+export const wrong = () => beep(220, .2, { type: "triangle", gain: .06, slide: -60 });
 export const drop = () => beep(300, 0.09, { type: "sine", gain: 0.07, slide: -90 });
 export function reveal(perfect) {
   [440, 554, 659].forEach((f, i) => beep(f, 0.14, { at: i * 0.09, gain: 0.05 }));

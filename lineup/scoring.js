@@ -91,6 +91,27 @@ export function shuffle(items, rand = Math.random) {
   return a;
 }
 
+// The order the friends arrive in. It comes from the day number, so everyone gets the same order, reloading can't change it,
+// and it is never already sorted in either direction.
+export function arrivalOrder(items, dayNum) {
+  let a = Math.imul(dayNum + 7, 2654435761) | 0;
+  const rand = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const base = [...items].sort((x, y) => (x.name < y.name ? -1 : 1));
+  for (;;) {
+    const s = shuffle(base, rand), d = s.slice(1).map((it, i) => Math.sign(it.value - s[i].value));
+    if (d.some(v => v !== d[0])) return s;
+  }
+}
+
+// How to picture the sizes: "bar" when they can be compared fairly, "time" for years, "none" otherwise. at is 0 to 1.
+export function scaleOf(puzzle) {
+  const v = puzzle.items.map(i => i.value), max = Math.max(...v), min = Math.min(...v);
+  const years = /\byears?\b|\boldest\b|\bnewest\b|\binvented\b|\bfounded\b|\breleased\b/i.test(puzzle.criteria + " " + puzzle.question) && min >= -10000 && max <= 2200 && max > 1000;
+  if (years) return { kind: "time", at: x => (x - min) / (max - min || 1) };
+  if (min < 0 || max <= 0) return { kind: "none", at: () => 0 };
+  return { kind: "bar", at: x => x / max };
+}
+
 // A shuffle that is not already the answer (it would be a boring first screen).
 export function shuffleUnsolved(items, correct, rand = Math.random) {
   for (let i = 0; i < 20; i++) {

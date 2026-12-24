@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Lineup · The Game Forge</title>
-<meta name="description" content="Five things, one correct order, a new puzzle every day. Drag them into place and see how close you got.">
+<meta name="description" content="Friends arrive one at a time, each with a name. Give every one a spot before you know who's next. New every day.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; img-src 'self' data:; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Game Forge">
 <meta property="og:title" content="The Lineup">
-<meta property="og:description" content="Five things, one correct order, a new puzzle every day.">
+<meta property="og:description" content="Rank five things without knowing what comes next. New every day.">
 <meta property="og:url" content="https://thegameforge.win/lineup/">
 <meta property="og:image" content="https://thegameforge.win/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -44,48 +44,52 @@
   <main id="main">
     <section id="play" aria-labelledby="q">
       <div class="meta">
-        <div class="game-head"><img class="game-mark-sm" src="/lineup/mark.svg" alt="" width="40" height="40"><h1 class="title" id="title">The Lineup</h1></div>
-        <p class="meta-line"><span id="daynum"></span><span id="category"></span></p>
-      </div>
-
-      <div class="stats" id="stats" hidden>
-        <div><b id="st-streak">0</b><span>Streak</span></div>
-        <div><b id="st-played">0</b><span>Played</span></div>
-        <div><b id="st-best">0</b><span>Best</span></div>
-      </div>
-
-      <div class="help" id="help" hidden>
-        <p>Drag the five into order, then lock it in. Green is the right place, yellow is one place away, red is further off. On a keyboard, use Space and the arrow keys.</p>
+        <h1 class="kicker"><img src="/lineup/mark.svg" alt="" width="22" height="22"><span id="title">The Lineup</span> <span id="daynum"></span></h1>
+        <span id="category"></span>
       </div>
 
       <h2 class="question" id="q" aria-live="polite">Loading today's lineup</h2>
       <p class="hint" id="hint"></p>
 
-      <div class="board-wrap">
-        <p class="end-label top-label" id="top-label" aria-hidden="true"></p>
-        <ol class="board" id="board" aria-labelledby="q" aria-describedby="hint"></ol>
-        <p class="end-label bottom-label" id="bottom-label" aria-hidden="true"></p>
-        <div class="skeleton" id="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="help" id="help" hidden>
+        <p><span class="long">Give each friend a spot before you see who's next. </span>They stay put. One swap at the end.</p>
       </div>
+
+      <div class="board" id="board" hidden>
+        <div class="stage" id="ask" hidden>
+          <p class="ask-text"><strong id="ask-title"></strong><span id="ask-text"></span></p>
+          <button class="btn btn-primary" id="lock" type="button">Lock it in</button>
+        </div>
+        <div class="stage" id="verdict" aria-live="polite" hidden>
+          <p class="ask-text"><strong id="score-text"></strong><span id="score-msg"></span></p>
+          <button class="btn btn-primary" id="share" type="button">Share your result</button>
+        </div>
+        <p class="end-label" id="top-label" aria-hidden="true"></p>
+        <button class="slot" type="button"><span>1</span></button>
+        <button class="slot" type="button"><span>2</span></button>
+        <button class="slot" type="button"><span>3</span></button>
+        <button class="slot" type="button"><span>4</span></button>
+        <button class="slot" type="button"><span>5</span></button>
+      </div>
+      <p class="end-label bottom-label" id="bottom-label" aria-hidden="true"></p>
+      <div class="skeleton" id="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
       <div class="panel error" id="error" role="alert" hidden>
         <p id="error-text">We couldn't load today's lineup.</p>
         <button class="btn btn-quiet" id="retry" type="button">Try again</button>
       </div>
 
-      <button class="btn btn-primary" id="lock" type="button" disabled>Lock it in</button>
-
-      <section class="result" id="result" aria-live="polite" hidden>
-        <div class="score-row">
-          <div class="pips" id="pips" aria-hidden="true"></div>
-          <p class="score-text" id="score-text"></p>
-          <p class="score-msg" id="score-msg"></p>
-        </div>
-        <div class="share-row">
-          <button class="btn btn-primary" id="share" type="button">Share your result</button>
-        </div>
+      <section class="result" id="result" hidden>
         <p class="next" id="next"></p>
+        <div class="stats" id="stats" hidden>
+          <div><b id="st-streak">0</b><span>Streak</span></div>
+          <div><b id="st-played">0</b><span>Played</span></div>
+          <div><b id="st-best">0</b><span>Best</span></div>
+        </div>
       </section>
+
+      <button class="btn btn-quiet practice-btn" id="practice-btn" type="button" hidden>Play past lineups</button>
+    </section>
 
       <button class="btn btn-quiet practice-btn" id="practice-btn" type="button" hidden>Play past lineups</button>
     </section>

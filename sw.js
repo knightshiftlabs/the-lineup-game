@@ -5,8 +5,8 @@
 const CACHE = 'forge-v3';
 const SHELL = [
   '/', '/lineup/', '/privacy.html', '/terms.html', '/status.html',
-  '/assets/forge.css?v=3', '/assets/forge.js?v=3', '/assets/hub.css?v=3', '/assets/hub.js?v=3', '/assets/legal.css?v=3', '/assets/status.js?v=3', '/assets/mark.svg',
-  '/lineup/lineup.css?v=3', '/lineup/boot.js?v=3', '/lineup/app.js?v=3', '/lineup/board.js?v=3', '/lineup/scoring.js?v=3', '/lineup/sound.js?v=3',
+  '/assets/forge.css?v=3', '/assets/forge.js?v=3', '/assets/friends.js?v=3', '/assets/hub.css?v=3', '/assets/hub.js?v=3', '/assets/legal.css?v=3', '/assets/status.js?v=3', '/assets/mark.svg',
+  '/lineup/lineup.css?v=3', '/lineup/boot.js?v=3', '/lineup/app.js?v=3', '/lineup/line.js?v=3', '/lineup/scoring.js?v=3', '/lineup/sound.js?v=3',
   '/lineup/mark.svg', '/lineup/data/fallback.json',
   '/cutting-chai/', '/cutting-chai/chai.css?v=3', '/cutting-chai/game.js?v=3', '/cutting-chai/daily.js?v=3', '/cutting-chai/mark-icon.svg',
   '/fonts/fonts.css?v=3', '/fonts/inter-latin-400-normal.woff2', '/fonts/inter-latin-500-normal.woff2', '/fonts/inter-latin-600-normal.woff2',

@@ -37,8 +37,12 @@ async function test(name, fn, browser, port, opts = {}) {
   catch (e) { console.log("FAIL " + name + "\n     " + e.message); process.exitCode = 1; }
   await ctx.close();
 }
-const order = page => page.$$eval(".row .name", els => els.map(e => e.textContent));
-const visualOrder = async page => (await page.$$eval(".row", els => els.map(e => ({ n: e.querySelector(".name").textContent, y: e.getBoundingClientRect().top })))).sort((a, b) => a.y - b.y).map(x => x.n);
+// where everyone stands, top to bottom
+const standing = async page => (await page.$$eval(".row:not(.waiting)", els => els.map(e => ({ n: e.querySelector(".name").textContent, y: e.getBoundingClientRect().top })))).sort((a, b) => a.y - b.y).map(x => x.n);
+const arrive = page => page.waitForSelector(".row.waiting");
+const put = async (page, spot) => { await arrive(page); await page.waitForTimeout(120); await page.locator(".slot").nth(spot).click({ force: true }); };
+const fill = async (page, spots = [0, 1, 2, 3, 4]) => { for (const s of spots) await put(page, s); await page.waitForSelector("#ask:not([hidden])"); };
+const finish = async (page, spots) => { await fill(page, spots); await page.waitForTimeout(300); await page.click("#lock"); await page.waitForSelector("#verdict:not([hidden])", { timeout: 9000 }); };
 
 (async () => {
   await new Promise(r => server.listen(0, r));
@@ -53,53 +57,61 @@ const visualOrder = async page => (await page.$$eval(".row", els => els.map(e =>
     assert.deepEqual(errors, []);
   }, browser, port);
 
-  await test("lineup loads five rows, drags with the mouse, locks in and shows the result", async (page, base, { errors, requests }) => {
-    await page.goto(base + "/lineup/"); await page.waitForSelector(".row");
-    assert.equal((await order(page)).length, 5);
-    assert.equal(await page.isEnabled("#lock"), true);
-    const before = await visualOrder(page);
-    const first = await (await page.$(".row")).boundingBox();
-    const top = (await page.$$eval(".row", els => els.map(e => e.getBoundingClientRect().top))).sort((a, b) => a - b)[0];
-    const row = (await page.$$(".row"))[before.length - 1];
-    const bb = await row.boundingBox();
-    await page.mouse.move(bb.x + 100, bb.y + bb.height / 2); await page.mouse.down();
-    await page.mouse.move(bb.x + 100, top + 10, { steps: 12 }); await page.mouse.up();
-    await page.waitForTimeout(450);
-    const after = await visualOrder(page);
-    assert.notDeepEqual(after, before); assert.equal(after[0], before[before.length - 1]);
-    await page.click("#lock"); await page.waitForSelector("#result:not([hidden])", { timeout: 6000 });
-    await page.waitForTimeout(1200);
+  await test("lineup: friends arrive one by one, by tap, drag and number key, then the reveal", async (page, base, { errors, requests }) => {
+    await page.goto(base + "/lineup/"); await arrive(page);
+    assert.equal((await page.$$(".row")).length, 1); // nobody else is shown early
+    await put(page, 2); assert.equal(await page.locator(".slot").nth(2).isDisabled(), true);
+    await arrive(page); await page.waitForTimeout(900);
+    const card = await page.locator(".row.waiting").boundingBox(), slot = await page.locator(".slot").nth(0).boundingBox(), name = await page.textContent(".row.waiting .name");
+    await page.mouse.move(card.x + 150, card.y + 30); await page.mouse.down(); await page.mouse.move(slot.x + 150, slot.y + 30, { steps: 10 }); await page.mouse.up();
+    await page.waitForTimeout(700); assert.equal((await standing(page))[0], name);
+    await arrive(page); await page.keyboard.press("5"); await put(page, 1); await put(page, 3);
+    await page.waitForSelector("#ask:not([hidden])"); await page.waitForTimeout(700);
+    const before = await standing(page); assert.equal(before.length, 5);
+    await page.click("#lock"); await page.waitForSelector("#verdict:not([hidden])", { timeout: 9000 }); await page.waitForTimeout(700);
+    assert.deepEqual(await standing(page), names); // everyone ends up in the true order
     assert.equal((await page.$$(".row.exact, .row.close, .row.off")).length, 5);
     assert.match(await page.textContent("#score-text"), /in the right place/);
     const s = await page.evaluate(() => JSON.parse(localStorage.getItem("tl_stats")));
-    assert.equal(s.played, 1); assert.equal(s.streak, 1); assert.equal(s.v, 2); assert.equal(s.lastPlayed, today);
+    assert.equal(s.played, 1); assert.equal(s.streak, 1); assert.equal(s.v, 2); assert.equal(s.lastPlayed, today); assert.deepEqual(s.lastPlayerOrder, before);
     for (const u of requests) assert.ok(u.startsWith(base) || u.includes("cloudflareinsights"), "unexpected request: " + u);
     assert.deepEqual(errors, []);
   }, browser, port);
 
-  await test("keyboard: Space picks up, arrows move, Escape puts back; a screen reader is told", async (page, base) => {
-    await page.goto(base + "/lineup/"); await page.waitForSelector(".row");
-    const start = await visualOrder(page);
-    await page.focus(".row"); // first in DOM, which is not necessarily the top one
-    const name = await page.evaluate(() => document.activeElement.querySelector(".name").textContent);
-    await page.keyboard.press(" ");
-    await page.waitForTimeout(120);
-    assert.match(await page.textContent("#announcer"), /picked up/);
-    await page.keyboard.press("ArrowDown"); await page.waitForTimeout(350);
-    const moved = await visualOrder(page);
-    assert.notDeepEqual(moved, start);
-    await page.keyboard.press("Escape"); await page.waitForTimeout(350);
-    assert.deepEqual(await visualOrder(page), start);
-    await page.keyboard.press(" "); await page.keyboard.press("ArrowDown"); await page.keyboard.press(" "); await page.waitForTimeout(350);
-    assert.notDeepEqual(await visualOrder(page), start);
-    await page.waitForTimeout(120);
-    assert.match(await page.textContent("#announcer"), /dropped/);
-    assert.ok(name);
+  await test("one swap, and only one", async (page, base) => {
+    await page.goto(base + "/lineup/"); await fill(page); await page.waitForTimeout(500);
+    const a = await standing(page), tap = async n => { await page.locator(".row", { hasText: n }).click({ force: true }); await page.waitForTimeout(80); };
+    await tap(a[0]); await tap(a[3]); await page.waitForTimeout(700);
+    const b = await standing(page); assert.deepEqual(b, [a[3], a[1], a[2], a[0], a[4]]);
+    await tap(b[0]); await tap(b[1]); await page.waitForTimeout(500); assert.deepEqual(await standing(page), b);
+  }, browser, port);
+
+  await test("a reload carries on: same people, same spots, no second look and no second swap", async (page, base) => {
+    await page.goto(base + "/lineup/"); await put(page, 4); await put(page, 1); await arrive(page); await page.waitForTimeout(600);
+    const a = await standing(page), next = await page.textContent(".row.waiting .name");
+    await page.reload(); await arrive(page); await page.waitForTimeout(400);
+    assert.deepEqual(await standing(page), a); assert.equal(await page.textContent(".row.waiting .name"), next);
+    await put(page, 0); await put(page, 2); await put(page, 3); await page.waitForSelector("#ask:not([hidden])"); await page.waitForTimeout(500);
+    const rows = page.locator(".row"); await rows.nth(0).click({ force: true }); await rows.nth(1).click({ force: true }); await page.waitForTimeout(500);
+    assert.match(await page.textContent("#ask-title"), /That was your swap/);
+    await page.reload(); await page.waitForSelector("#ask:not([hidden])"); assert.match(await page.textContent("#ask-title"), /That was your swap/);
+  }, browser, port);
+
+  await test("keyboard and screen reader: told who is waiting, spots by Tab, swap by Enter", async (page, base) => {
+    await page.goto(base + "/lineup/"); await arrive(page); await page.waitForTimeout(120);
+    assert.match(await page.textContent("#announcer"), /Choose a spot/);
+    await page.locator(".slot").nth(3).focus(); await page.keyboard.press("Enter"); await page.waitForTimeout(80);
+    assert.match(await page.textContent("#announcer"), /is in spot 4/);
+    for (const s of [0, 1, 2, 4]) await put(page, s);
+    await page.waitForSelector("#ask:not([hidden])"); await page.waitForTimeout(400);
+    const rows = page.locator(".row"); await rows.nth(0).focus(); await page.keyboard.press("Enter"); await page.waitForTimeout(80);
+    assert.match(await page.textContent("#announcer"), /picked/);
+    await rows.nth(2).focus(); await page.keyboard.press("Enter"); await page.waitForTimeout(80);
+    assert.match(await page.textContent("#announcer"), /Swapped/);
   }, browser, port);
 
   await test("share text has the grid and the count and never the answers", async (page, base) => {
-    await page.goto(base + "/lineup/"); await page.waitForSelector(".row");
-    await page.click("#lock"); await page.waitForSelector("#result:not([hidden])"); await page.waitForTimeout(1200);
+    await page.goto(base + "/lineup/"); await finish(page);
     await page.evaluate(() => { Object.defineProperty(navigator, "share", { value: undefined, configurable: true }); });
     await page.click("#share");
     const text = await page.evaluate(() => navigator.clipboard.readText());
@@ -109,12 +121,11 @@ const visualOrder = async page => (await page.$$eval(".row", els => els.map(e =>
   }, browser, port);
 
   await test("reload after playing shows the same result and does not count a second game", async (page, base) => {
-    await page.goto(base + "/lineup/"); await page.waitForSelector(".row");
-    await page.click("#lock"); await page.waitForSelector("#result:not([hidden])"); await page.waitForTimeout(1200);
+    await page.goto(base + "/lineup/"); await finish(page);
     const first = await page.textContent("#score-text");
     await page.reload(); await page.waitForSelector(".row.exact, .row.close, .row.off");
     assert.equal(await page.textContent("#score-text"), first);
-    assert.equal(await page.isHidden("#lock"), true);
+    assert.equal(await page.isVisible("#lock"), false);
     assert.equal((await page.evaluate(() => JSON.parse(localStorage.getItem("tl_stats")))).played, 1);
   }, browser, port);
 
@@ -122,7 +133,7 @@ const visualOrder = async page => (await page.$$eval(".row", els => els.map(e =>
     await page.goto(base + "/lineup/"); await page.waitForSelector(".row");
     await page.evaluate(d => localStorage.setItem("tl_stats", JSON.stringify({ played: 2, best: 3, streak: 2, lastPlayed: d, lastRight: 3, v: 2, lastCorrect: ["Old1", "Old2", "Old3", "Old4", "Old5"], lastPlayerOrder: ["Old2", "Old1", "Old3", "Old4", "Old5"], lastDayNum: 1 })), today);
     await page.reload(); await page.waitForSelector("#result:not([hidden])");
-    assert.equal(await page.isHidden("#lock"), true);
+    assert.equal(await page.isVisible("#lock"), false);
     assert.match(await page.textContent("#score-text"), /Three in the right place/);
     assert.equal((await page.evaluate(() => JSON.parse(localStorage.getItem("tl_stats")))).played, 2);
   }, browser, port);
@@ -135,14 +146,13 @@ const visualOrder = async page => (await page.$$eval(".row", els => els.map(e =>
     assert.equal(s.played, 9); assert.equal(s.streak, 4); assert.equal(s.v, 2); assert.equal(s.best, 0); assert.equal(s.lastScore, undefined);
     assert.equal(await page.evaluate(() => localStorage.getItem("tl_guest")), null);
     assert.equal(await page.evaluate(() => localStorage.getItem("tl_clerk_user")), null);
-    assert.equal(await page.textContent("#st-streak"), "4");
+    await finish(page); assert.equal(await page.textContent("#st-streak"), "5"); assert.equal(await page.textContent("#st-played"), "10");
   }, browser, port);
 
   await test("a missing puzzle falls back to a backup instead of leaving the player stuck", async (page, base) => {
     await page.route("**/lineup/puzzles/*.json", r => r.fulfill({ status: 404, body: "no" }));
     await page.goto(base + "/lineup/"); await page.waitForSelector(".row");
-    assert.equal((await order(page)).length, 5);
-    assert.match(await page.textContent("#category"), /backup/);
+    assert.match(await page.textContent("#category"), /backup/); await fill(page);
   }, browser, port, { noRoute: true, allowConsole: true });
 
   await test("if nothing loads, an error with a retry button is shown", async (page, base) => {
@@ -150,24 +160,22 @@ const visualOrder = async page => (await page.$$eval(".row", els => els.map(e =>
     await page.route("**/lineup/data/fallback.json", r => r.fulfill({ status: 500, body: "no" }));
     await page.goto(base + "/lineup/"); await page.waitForSelector("#error:not([hidden])");
     assert.equal(await page.isVisible("#retry"), true);
-    assert.equal(await page.isHidden("#lock"), true);
+    assert.equal(await page.isVisible("#lock"), false);
   }, browser, port, { noRoute: true, allowConsole: true });
 
   await test("past lineups list only earlier days; playing one does not touch stats", async (page, base) => {
-    await page.goto(base + "/lineup/"); await page.waitForSelector(".row");
-    await page.click("#lock"); await page.waitForSelector("#practice-btn:not([hidden])"); await page.waitForTimeout(1200);
+    await page.goto(base + "/lineup/"); await finish(page);
     const before = await page.evaluate(() => localStorage.getItem("tl_stats"));
     await page.click("#practice-btn"); await page.waitForSelector("#archive button");
     assert.equal((await page.$$("#archive button")).length, 2);
-    await page.click("#archive button"); await page.waitForSelector("#play:not([hidden]) .row");
-    await page.click("#lock"); await page.waitForSelector("#result:not([hidden])"); await page.waitForTimeout(1200);
+    await page.click("#archive button"); await page.waitForSelector("#play:not([hidden]) .row.waiting"); await page.waitForTimeout(600); await finish(page, [4, 3, 2, 1, 0]);
     assert.equal(await page.isHidden("#share"), true);
     assert.equal(await page.evaluate(() => localStorage.getItem("tl_stats")), before);
   }, browser, port);
 
   await test("reduced motion reveals at once", async (page, base) => {
     await page.goto(base + "/lineup/"); await page.waitForSelector(".row");
-    await page.click("#lock"); await page.waitForSelector("#result:not([hidden])", { timeout: 1500 });
+    await fill(page); await page.click("#lock"); await page.waitForSelector("#result:not([hidden])", { timeout: 1500 });
     assert.equal((await page.$$(".row.exact, .row.close, .row.off")).length, 5);
   }, browser, port, { context: { reducedMotion: "reduce" } });
 
@@ -177,7 +185,7 @@ const visualOrder = async page => (await page.$$eval(".row", els => els.map(e =>
     await page.waitForTimeout(1500); // let the shell finish saving
     await page.context().setOffline(true);
     await page.reload(); await page.waitForSelector(".row", { timeout: 8000 });
-    assert.equal((await order(page)).length, 5);
+    await fill(page);
     await page.context().setOffline(false);
   }, browser, port, { noRoute: true, allowConsole: true, context: { serviceWorkers: "allow" } });
 

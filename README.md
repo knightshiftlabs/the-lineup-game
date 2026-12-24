@@ -1,6 +1,6 @@
 # The Game Forge
 
-Small daily games. **The Lineup**: five items, one correct order. **Cutting Chai**: two friends, two odd glasses, pour them the same chai. Both are new every day. Play them at [thegameforge.win](https://thegameforge.win).
+Small daily games. **The Lineup**: five friends arrive one at a time, and you rank them without knowing who's next. **Cutting Chai**: two friends, two odd glasses, pour them the same chai. Both are new every day. Play them at [thegameforge.win](https://thegameforge.win).
 
 Published by KnightShift Labs. The code was written mostly by Claude (an AI assistant made by Anthropic) and is reviewed and released by KnightShift Labs. Licensed under the GNU AGPL-3.0-or-later (see `LICENSE`); the names, logos and The Lineup's puzzles are not covered by it.
 
@@ -27,7 +27,8 @@ There is no server and no account. The site is plain files on GitHub Pages.
 | Path | What it is |
 | --- | --- |
 | `index.html`, `assets/` | The hub and the shared design system (`forge.css`, `forge.js`) |
-| `lineup/` | The Lineup: page, styles, board, scoring, sound |
+| `assets/friends.js` | The cast both games share, and how to draw them |
+| `lineup/` | The Lineup: page, styles, the queue (`line.js`), scoring, sound |
 | `cutting-chai/` | Cutting Chai: page, styles, game, and the day generator |
 | `lineup/puzzles/` | One JSON file per day, plus `index.json` (the archive list) |
 | `scripts/` | The daily puzzle generator and its shared rules |

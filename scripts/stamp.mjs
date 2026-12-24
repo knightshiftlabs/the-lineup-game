@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const PAGES = ["index.html", "privacy.html", "terms.html", "status.html", "404.html", "lineup/index.html", "cutting-chai/index.html"];
-export const SCRIPTS = ["assets/hub.js", "assets/status.js", "assets/forge.js", "lineup/app.js", "lineup/board.js", "lineup/sound.js", "cutting-chai/game.js"];
+export const SCRIPTS = ["assets/hub.js", "assets/status.js", "assets/forge.js", "lineup/app.js", "lineup/line.js", "lineup/sound.js", "cutting-chai/game.js"];
 
 // links in pages; import lines in scripts (never plain mentions elsewhere)
 const LINK = /((?:href|src)=")(\/[\w\-./]+\.(?:css|js))(?:\?v=\d+)?(")/g;

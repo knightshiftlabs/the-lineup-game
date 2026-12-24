@@ -2,24 +2,14 @@
   "date": "2026-11-26",
   "dayNum": 176,
   "category": "Architecture",
-  "question": "Rank these 5 architectural marvels from fastest to slowest by their original construction time.",
+  "question": "Rank these 5 architectural marvels from longest to shortest by their original construction time.",
   "criteria": "Original construction time",
-  "order": "asc",
+  "order": "desc",
   "items": [
     {
-      "name": "Empire State Building",
-      "value": 410,
-      "display": "410 days"
-    },
-    {
-      "name": "Eiffel Tower",
-      "value": 795,
-      "display": "795 days"
-    },
-    {
-      "name": "Burj Khalifa",
-      "value": 2190,
-      "display": "2,190 days"
+      "name": "Great Pyramid of Giza",
+      "value": 7300,
+      "display": "7,300 days"
     },
     {
       "name": "Colosseum",
@@ -27,9 +17,19 @@
       "display": "2,920 days"
     },
     {
-      "name": "Great Pyramid of Giza",
-      "value": 7300,
-      "display": "7,300 days"
+      "name": "Burj Khalifa",
+      "value": 2190,
+      "display": "2,190 days"
+    },
+    {
+      "name": "Eiffel Tower",
+      "value": 795,
+      "display": "795 days"
+    },
+    {
+      "name": "Empire State Building",
+      "value": 410,
+      "display": "410 days"
     }
   ],
   "source": "seed"
