@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-26",
+  "dayNum": 206,
+  "category": "Food & Nutrition",
+  "question": "Rank these global fast-food chains from most to fewest by total restaurant locations worldwide",
+  "criteria": "Total worldwide restaurant locations (company filings, end of 2023)",
+  "order": "desc",
+  "items": [
+    {
+      "name": "McDonald's",
+      "value": 41822,
+      "display": "41,822 locations"
+    },
+    {
+      "name": "Starbucks",
+      "value": 38038,
+      "display": "38,038 locations"
+    },
+    {
+      "name": "Subway",
+      "value": 36530,
+      "display": "36,530 locations"
+    },
+    {
+      "name": "KFC",
+      "value": 29900,
+      "display": "29,900 locations"
+    },
+    {
+      "name": "Domino's",
+      "value": 20591,
+      "display": "20,591 locations"
+    }
+  ],
+  "source": "ai",
+  "model": "gemini-3.8-flash"
+}
