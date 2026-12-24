@@ -2,24 +2,14 @@
   "date": "2026-12-06",
   "dayNum": 186,
   "category": "Famous Landmarks",
-  "question": "Rank these 5 landmarks from oldest to newest",
+  "question": "Rank these 5 landmarks from newest to oldest",
   "criteria": "Year completed",
-  "order": "asc",
+  "order": "desc",
   "items": [
     {
-      "name": "Great Pyramid of Giza",
-      "value": -2560,
-      "display": "c. 2560 BC"
-    },
-    {
-      "name": "Colosseum",
-      "value": 80,
-      "display": "AD 80"
-    },
-    {
-      "name": "Taj Mahal",
-      "value": 1653,
-      "display": "1653"
+      "name": "Burj Khalifa",
+      "value": 2010,
+      "display": "2010"
     },
     {
       "name": "Eiffel Tower",
@@ -27,9 +17,19 @@
       "display": "1889"
     },
     {
-      "name": "Burj Khalifa",
-      "value": 2010,
-      "display": "2010"
+      "name": "Taj Mahal",
+      "value": 1653,
+      "display": "1653"
+    },
+    {
+      "name": "Colosseum",
+      "value": 80,
+      "display": "AD 80"
+    },
+    {
+      "name": "Great Pyramid of Giza",
+      "value": -2560,
+      "display": "c. 2560 BC"
     }
   ],
   "source": "fallback"

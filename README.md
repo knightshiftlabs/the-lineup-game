@@ -1,6 +1,6 @@
 # The Game Forge
 
-Small daily games. **The Lineup**: five items, one correct order. **Cutting Chai**: two friends, two odd glasses, pour them the same chai. Both are new every day. Play them at [thegameforge.win](https://thegameforge.win).
+Small daily games. **The Lineup**: five friends arrive one at a time, and you rank them without knowing who's next. **Cutting Chai**: two friends, two odd glasses, pour them the same chai. Both are new every day. Play them at [thegameforge.win](https://thegameforge.win).
 
 Published by KnightShift Labs. The code was written mostly by Claude (an AI assistant made by Anthropic) and is reviewed and released by KnightShift Labs. Licensed under the GNU AGPL-3.0-or-later (see `LICENSE`); the names, logos and The Lineup's puzzles are not covered by it.
 
@@ -27,14 +27,15 @@ There is no server and no account. The site is plain files on GitHub Pages.
 | Path | What it is |
 | --- | --- |
 | `index.html`, `assets/` | The hub and the shared design system (`forge.css`, `forge.js`) |
-| `lineup/` | The Lineup: page, styles, board, scoring, sound |
+| `assets/friends.js` | The cast both games share, and how to draw them |
+| `lineup/` | The Lineup: page, styles, the queue (`line.js`), scoring, sound |
 | `cutting-chai/` | Cutting Chai: page, styles, game, and the day generator |
 | `lineup/puzzles/` | One JSON file per day, plus `index.json` (the archive list) |
 | `scripts/` | The daily puzzle generator and its shared rules |
 | `tests/` | Automated tests |
 | `privacy.html`, `terms.html`, `status.html` | Privacy, terms, and a page that checks today's games are in place |
 | `sw.js` | Service worker (lets the site open offline) |
-| `fonts/` | Sora, Inter and Baloo 2, hosted here (SIL Open Font License) |
+| `fonts/` | Inter, hosted here (SIL Open Font License). Apple devices use their own system font instead |
 
 ## Setup (once)
 
@@ -42,6 +43,16 @@ There is no server and no account. The site is plain files on GitHub Pages.
 2. Optional: a repository variable `GEMINI_MODEL` to pick the first model to try. Without it a built-in list is tried in order.
 3. Run the **Daily puzzle** workflow once by hand (Actions tab, Run workflow). After that it runs on its own.
 4. Optional: set the variable `STRICT_VERIFY` to `1` to reject any puzzle the fact-check could not confirm, instead of publishing it unverified.
+
+## Changing a style or a script
+
+Browsers and Cloudflare keep old copies of `.css` and `.js` files for a while. After changing one, run:
+
+```
+node scripts/stamp.mjs
+```
+
+It raises the `?v=` number on every link and import (and in `sw.js`), so everyone gets the new files at once. A test fails if the numbers don't match.
 
 ## Tests
 

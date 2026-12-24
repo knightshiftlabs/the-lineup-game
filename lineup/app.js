@@ -1,14 +1,14 @@
 // The Lineup: loads today's puzzle for the player's own date, runs the game, keeps stats on this device only.
-import { localDate, addDays, dayNumber, store, toast, swap, reducedMotion, registerOffline, LINEUP_STATS_KEY } from "/assets/forge.js";
-import { grade, shareText, summary, resultMessage, liveStreak, recordGame, untilMidnight, cleanPuzzle, correctOrderOf, shuffleUnsolved } from "./scoring.js";
-import { Board } from "./board.js";
-import * as sound from "./sound.js";
+import { localDate, addDays, dayNumber, store, toast, swap, registerOffline, LINEUP_STATS_KEY } from "/assets/forge.js?v=3";
+import { grade, shareText, summary, resultMessage, liveStreak, recordGame, untilMidnight, cleanPuzzle, correctOrderOf, arrivalOrder, scaleOf } from "./scoring.js?v=3";
+import { Line } from "./line.js?v=3";
+import * as sound from "./sound.js?v=3";
 
 const $ = id => document.getElementById(id);
 const el = {
   title: $("title"), daynum: $("daynum"), category: $("category"), stats: $("stats"), help: $("help"), q: $("q"), hint: $("hint"),
   board: $("board"), skeleton: $("skeleton"), top: $("top-label"), bottom: $("bottom-label"), error: $("error"), errorText: $("error-text"),
-  retry: $("retry"), lock: $("lock"), result: $("result"), pips: $("pips"), scoreText: $("score-text"), scoreMsg: $("score-msg"), share: $("share"), next: $("next"),
+  retry: $("retry"), lock: $("lock"), ask: $("ask"), askTitle: $("ask-title"), askText: $("ask-text"), verdict: $("verdict"), result: $("result"), scoreText: $("score-text"), scoreMsg: $("score-msg"), share: $("share"), next: $("next"),
   practiceBtn: $("practice-btn"), play: $("play"), practice: $("practice"), archive: $("archive"), back: $("back"),
   sound: $("sound-btn"), helpBtn: $("help-btn"), announcer: $("announcer"),
 };
@@ -20,9 +20,21 @@ const state = { mode: "daily", puzzle: null, correct: null, dayNum: dayNumber(to
 // one-time clean-up of keys left behind by the old accounts version
 ["tl_guest", "tl_clerk_user"].forEach(k => store.remove(k));
 
-const board = new Board(el.board, {
+const RUN_KEY = "tl_run"; // today's spots so far, so a reload carries on instead of starting again
+
+const board = new Line(el.board, {
   announce: msg => { el.announcer.textContent = ""; setTimeout(() => { el.announcer.textContent = msg; }, 30); },
+  onPlace: (spots, full) => { saveRun(spots, 1); el.help.hidden = true; el.helpBtn.setAttribute("aria-expanded", "false"); if (full) ask(1); },
+  onSwap: spots => { saveRun(spots, 0); ask(0); },
 });
+el.board.addEventListener("click", e => { const row = e.target.closest(".row"); if (row) board.tap(row); });
+
+function saveRun(spots, swaps) { if (state.mode === "daily") store.set(RUN_KEY, { date: today, spots, swaps, names: state.puzzle.items.map(i => i.name) }); }
+function ask(swaps) {
+  el.ask.hidden = false; el.lock.hidden = false;
+  el.askTitle.textContent = swaps ? "Any regrets?" : "That was your swap.";
+  el.askText.textContent = swaps ? "You can swap two of them, once." : "No more changes.";
+}
 
 // ── loading ──
 async function getJson(url) {
@@ -46,27 +58,37 @@ async function loadDaily() {
 }
 
 function setMeta(dayNum, category) {
-  el.daynum.textContent = `Lineup #${dayNum}`;
+  el.daynum.textContent = `#${dayNum}`;
   el.category.textContent = category || "";
 }
 
-function showPuzzle(p, { dayNum, enter = true }) {
+// over: the finished order, when the player has already played this one
+function showPuzzle(p, { dayNum, over = null }) {
   state.puzzle = p; state.correct = correctOrderOf(p); state.dayNum = dayNum;
   setMeta(dayNum, p.category);
   el.q.textContent = p.question;
   const crit = p.criteria ? p.criteria.replace(/[.\s]+$/, "") + ". " : "";
-  el.hint.textContent = crit + "Highest at the top, lowest at the bottom.";
-  el.top.textContent = "Highest";
-  el.bottom.textContent = "Lowest";
-  el.skeleton.hidden = true; el.error.hidden = true;
-  board.load(shuffleUnsolved(p.items, state.correct), { enter });
+  const scale = scaleOf(p), years = scale.kind === "time";
+  el.hint.textContent = crit + (years ? "Newest at the top." : "Highest at the top.");
+  el.top.textContent = years ? "Newest" : "Highest";
+  el.bottom.textContent = years ? "Oldest" : "Lowest";
+  el.skeleton.hidden = true; el.error.hidden = true; el.board.hidden = false;
+  el.ask.hidden = true; el.verdict.hidden = true; el.result.hidden = true;
   state.played = false; state.marks = null;
-  el.lock.hidden = false; el.lock.disabled = false; el.lock.textContent = "Lock it in";
-  el.result.hidden = true;
+  let spots = [], swaps = 1;
+  if (over) { spots = over; swaps = 0; }
+  else if (state.mode === "daily") {
+    const run = store.get(RUN_KEY, null), names = p.items.map(i => i.name);
+    const ok = run && run.date === today && Array.isArray(run.spots) && Array.isArray(run.names) && run.names.length === 5 && run.names.every((n, i) => n === names[i])
+      && run.spots.length === 5 && run.spots.every(n => n === null || names.includes(n)) && new Set(run.spots.filter(Boolean)).size === run.spots.filter(Boolean).length;
+    if (ok) { spots = run.spots; swaps = run.swaps === 0 ? 0 : 1; }
+  }
+  board.load(arrivalOrder(p.items, dayNum), { spots, swaps, scale, cast: dayNum });
+  if (!over && spots.filter(Boolean).length === 5) ask(swaps);
 }
 
 function showError() {
-  el.skeleton.hidden = true; el.board.replaceChildren(); el.lock.hidden = true;
+  el.skeleton.hidden = true; el.board.hidden = true;
   el.q.textContent = "Today's lineup didn't load";
   el.hint.textContent = "";
   el.top.textContent = el.bottom.textContent = "";
@@ -95,34 +117,33 @@ async function finish({ playerNames, animate }) {
   const correctNames = state.correct.map(i => i.name);
   const { right, marks } = grade(playerNames, correctNames);
   state.marks = marks; state.right = right; state.played = true;
-  el.lock.hidden = true;
-  el.result.hidden = true;
-  const reveal = board.reveal(state.correct, marks, { animate });
-  sound.reveal(marks.every(m => m.status === "exact"));
-  if (animate) await new Promise(r => setTimeout(r, 380));
-  el.result.hidden = false;
+  el.help.hidden = true; el.ask.hidden = !animate; el.lock.hidden = true;
+  el.askTitle.textContent = "Let's see."; el.askText.textContent = "Tap to speed it up.";
+  const mode = state.puzzle;
+  await board.reveal(state.correct, marks, { animate });
+  if (state.puzzle !== mode) return; // moved on to another lineup meanwhile
   el.scoreText.textContent = summary(right);
   el.scoreMsg.textContent = resultMessage(right);
-  el.pips.replaceChildren(...marks.map((m, i) => { const b = document.createElement("i"); b.className = m.status; b.style.setProperty("--n", String(i)); return b; }));
+  el.ask.hidden = true; el.verdict.hidden = false;
+  el.result.hidden = false;
   el.share.hidden = state.mode !== "daily";
   paintNext();
+  if (state.mode === "daily") paintStats();
   el.practiceBtn.hidden = false;
   el.practiceBtn.textContent = state.mode === "daily" ? "Play past lineups" : "More past lineups";
-  if (animate) el.result.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "nearest" });
-  await reveal;
 }
 
 // The player already played today, but today's puzzle file is not the one they played (it was replaced).
 // Don't let them play again: show the answer and what they scored, without colours that would be wrong.
 async function finishChanged(s) {
   state.played = true; state.mode = "daily";
-  el.lock.hidden = true;
+  el.ask.hidden = true;
   const marks = state.correct.map((c, i) => ({ name: c.name, slot: i, status: "neutral" }));
   await board.reveal(state.correct, marks, { animate: false });
-  el.result.hidden = false;
-  el.pips.replaceChildren();
+  el.result.hidden = false; el.verdict.hidden = false;
+  paintStats();
   el.scoreText.textContent = typeof s.lastRight === "number" ? summary(s.lastRight) : "Played today";
-  el.scoreMsg.textContent = "Today's lineup was updated after you played, so the rows are not coloured.";
+  el.scoreMsg.textContent = "Today's lineup changed after you played.";
   el.share.hidden = true;
   paintNext();
   el.practiceBtn.hidden = false;
@@ -133,7 +154,7 @@ function paintNext() {
 }
 
 el.lock.addEventListener("click", () => {
-  if (state.played || !state.puzzle) return;
+  if (state.played || !state.puzzle || board.order().some(i => !i)) return;
   const names = board.order().map(i => i.name);
   const { right } = grade(names, state.correct.map(i => i.name));
   if (state.mode === "daily") {
@@ -142,8 +163,7 @@ el.lock.addEventListener("click", () => {
     s.lastPlayerOrder = names;
     s.lastDayNum = state.dayNum;
     store.set(LINEUP_STATS_KEY, s);
-    store.set("tl_seen", true);
-    paintStats();
+    store.set("tl_seen", true); store.remove(RUN_KEY);
   }
   finish({ playerNames: names, animate: true });
 });
@@ -210,24 +230,17 @@ el.back.addEventListener("click", () => { location.href = "/lineup/"; });
 // ── start ──
 async function start() {
   state.mode = "daily";
-  el.error.hidden = true; el.skeleton.hidden = false; el.lock.hidden = true;
+  el.error.hidden = true; el.skeleton.hidden = false;
   const p = await loadDaily();
   if (!p) { showError(); return; }
-  showPuzzle(p, { dayNum: dayNumber(today), enter: true });
-  setMeta(dayNumber(today), p.category + (state.usedFallback ? " (backup)" : ""));
-  paintStats();
-  const s = getStats();
-  if (s && s.lastPlayed === today && Array.isArray(s.lastPlayerOrder)) {
-    const names = new Set(p.items.map(i => i.name));
-    const mine = s.lastPlayerOrder.map(x => (x && x.name) || x);
-    if (mine.length === 5 && mine.every(n => names.has(n))) {
-      const byName = new Map(p.items.map(i => [i.name, i]));
-      board.load(mine.map(n => byName.get(n)), { enter: false });
-      await finish({ playerNames: mine, animate: false });
-    } else {
-      await finishChanged(s);
-    }
-  }
+  const label = p.category + (state.usedFallback ? " (backup)" : ""), s = getStats();
+  const played = s && s.lastPlayed === today && Array.isArray(s.lastPlayerOrder);
+  const names = new Set(p.items.map(i => i.name)), mine = played ? s.lastPlayerOrder.map(x => (x && x.name) || x) : [];
+  const same = mine.length === 5 && mine.every(n => names.has(n));
+  showPuzzle(p, { dayNum: dayNumber(today), over: played ? (same ? mine : correctOrderOf(p).map(i => i.name)) : null });
+  setMeta(dayNumber(today), label);
+  if (!played) return;
+  if (same) await finish({ playerNames: mine, animate: false }); else await finishChanged(s);
 }
 
 // a new day starts at the player's own midnight

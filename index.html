@@ -6,7 +6,9 @@
 <title>The Game Forge</title>
 <meta name="description" content="Small daily games, a new puzzle every day. No accounts, no sign-ups.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; img-src 'self' data:; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<meta name="theme-color" content="#0b0d12">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
 <link rel="canonical" href="https://thegameforge.win/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Game Forge">
@@ -17,10 +19,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/assets/mark-icon.svg">
 <link rel="manifest" href="/manifest.json">
-<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/forge.css">
-<link rel="stylesheet" href="/assets/hub.css">
+<link rel="stylesheet" href="/fonts/fonts.css?v=3">
+<link rel="stylesheet" href="/assets/forge.css?v=3">
+<link rel="stylesheet" href="/assets/hub.css?v=3">
 </head>
 <body>
 <div class="shell">
@@ -33,25 +34,23 @@
 
     <ul class="games">
       <li>
-        <a class="game" href="/lineup/" id="g-lineup">
-          <img class="game-mark" src="/lineup/mark-icon.svg" alt="" width="52" height="52">
-          <span class="game-body">
-            <span class="game-name">The Lineup</span>
-            <span class="game-desc">Five items. One correct order. How well do you know your world?</span>
-            <span class="game-state" id="lineup-state">Today's challenge is ready.</span>
+        <a class="tile" href="/lineup/" id="g-lineup">
+          <img class="tile-art" src="/assets/art-lineup.jpg" alt="" width="1000" height="1250">
+          <span class="tile-bar">
+            <img class="tile-icon" src="/lineup/mark-icon.svg" alt="" width="52" height="52">
+            <span class="tile-text"><span class="game-name">The Lineup</span><span class="game-state" id="lineup-state">Today's challenge is ready.</span></span>
+            <span class="tile-go" aria-hidden="true">Play</span>
           </span>
-          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
         </a>
       </li>
       <li>
-        <a class="game" href="/cutting-chai/" id="g-chai">
-          <img class="game-mark" src="/cutting-chai/mark-icon.svg" alt="" width="52" height="52">
-          <span class="game-body">
-            <span class="game-name">Cutting Chai</span>
-            <span class="game-desc">Two friends, two odd glasses. Can you pour them the same chai?</span>
-            <span class="game-state chai" id="chai-state">Today's chai is ready.</span>
+        <a class="tile" href="/cutting-chai/" id="g-chai">
+          <img class="tile-art" src="/assets/art-chai.jpg" alt="" width="1000" height="1250">
+          <span class="tile-bar">
+            <img class="tile-icon" src="/cutting-chai/mark-icon.svg" alt="" width="52" height="52">
+            <span class="tile-text"><span class="game-name">Cutting Chai</span><span class="game-state" id="chai-state">Today's chai is ready.</span></span>
+            <span class="tile-go" aria-hidden="true">Play</span>
           </span>
-          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
         </a>
       </li>
     </ul>
@@ -65,6 +64,6 @@
     <a href="https://github.com/knightshiftlabs/the-lineup-game">Source</a>
   </footer>
 </div>
-<script type="module" src="/assets/hub.js"></script>
+<script type="module" src="/assets/hub.js?v=3"></script>
 </body>
 </html>

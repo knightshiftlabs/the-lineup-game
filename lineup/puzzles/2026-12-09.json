@@ -2,24 +2,14 @@
   "date": "2026-12-09",
   "dayNum": 189,
   "category": "Technology",
-  "question": "Rank these 5 inventions from oldest to newest",
+  "question": "Rank these 5 inventions from newest to oldest",
   "criteria": "Year introduced",
-  "order": "asc",
+  "order": "desc",
   "items": [
     {
-      "name": "Printing press",
-      "value": 1440,
-      "display": "c. 1440"
-    },
-    {
-      "name": "Telephone",
-      "value": 1876,
-      "display": "1876"
-    },
-    {
-      "name": "Airplane",
-      "value": 1903,
-      "display": "1903"
+      "name": "iPhone",
+      "value": 2007,
+      "display": "2007"
     },
     {
       "name": "World Wide Web",
@@ -27,9 +17,19 @@
       "display": "1989"
     },
     {
-      "name": "iPhone",
-      "value": 2007,
-      "display": "2007"
+      "name": "Airplane",
+      "value": 1903,
+      "display": "1903"
+    },
+    {
+      "name": "Telephone",
+      "value": 1876,
+      "display": "1876"
+    },
+    {
+      "name": "Printing press",
+      "value": 1440,
+      "display": "c. 1440"
     }
   ],
   "source": "fallback"

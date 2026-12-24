@@ -75,3 +75,33 @@ test("shuffleUnsolved never returns the answer", () => {
   for (let i = 0; i < 200; i++) assert.ok(shuffleUnsolved(puzzle().items, correct).some((it, k) => it.name !== correct[k].name));
   assert.equal(shuffle(names, () => 0).length, 5);
 });
+
+import { arrivalOrder, scaleOf } from "../lineup/scoring.js";
+import fs from "node:fs";
+
+const five = [["A", 5], ["B", 4], ["C", 3], ["D", 2], ["E", 1]].map(([name, value]) => ({ name, value }));
+
+test("arrival order: same for everyone on a day, whatever order the file lists, never already sorted", () => {
+  const seen = new Set();
+  for (let d = 1; d < 600; d++) {
+    const a = arrivalOrder(five, d).map(i => i.name).join("");
+    assert.equal(arrivalOrder([...five].reverse(), d).map(i => i.name).join(""), a);
+    assert.notEqual(a, "ABCDE"); assert.notEqual(a, "EDCBA"); seen.add(a);
+  }
+  assert.ok(seen.size > 100);
+});
+
+test("sizes are pictured as bars, years as a timeline, and below-zero values not at all", () => {
+  const p = (criteria, ...v) => ({ criteria, question: "Rank these", items: v.map(value => ({ value })) });
+  assert.equal(scaleOf(p("Height", 8849, 4806)).at(8849), 1);
+  assert.equal(scaleOf(p("Height", 8849, 4806)).kind, "bar");
+  assert.equal(scaleOf(p("Year completed", 2010, -2560)).kind, "time");
+  assert.equal(scaleOf(p("Distance in light-years", 4.2, 8.6)).kind, "bar");
+  assert.equal(scaleOf(p("Coldest temperature", -89, 12)).kind, "none");
+});
+
+test("every stored question reads biggest first, the way the board is built", () => {
+  const dir = new URL("../lineup/puzzles/", import.meta.url);
+  const all = [...JSON.parse(fs.readFileSync(new URL("../lineup/data/fallback.json", import.meta.url), "utf8")), ...fs.readdirSync(dir).filter(f => /^\d{4}/.test(f)).map(f => JSON.parse(fs.readFileSync(new URL(f, dir), "utf8")))];
+  for (const p of all) { assert.equal(p.order, "desc", p.question); assert.doesNotMatch(p.question, /from (oldest|closest|smallest|lowest|least|shortest|slowest)/i); }
+});
