@@ -2,13 +2,14 @@
 // Pages, scripts and puzzles: network first (asking the server whether the saved copy is current), so an update or a new
 // puzzle reaches players straight away. The saved copy is only a fallback when the player is offline.
 // Fonts: saved copy first (they never change). Anything on another website is not touched here at all.
-const CACHE = 'forge-v1';
+const CACHE = 'forge-v2';
 const SHELL = [
   '/', '/lineup/', '/privacy.html', '/terms.html', '/status.html',
   '/assets/forge.css', '/assets/forge.js', '/assets/hub.css', '/assets/hub.js', '/assets/legal.css', '/assets/status.js', '/assets/mark.svg',
   '/lineup/lineup.css', '/lineup/boot.js', '/lineup/app.js', '/lineup/board.js', '/lineup/scoring.js', '/lineup/sound.js',
   '/lineup/mark.svg', '/lineup/data/fallback.json',
-  '/fonts/fonts.css', '/fonts/inter-latin-400-normal.woff2', '/fonts/inter-latin-500-normal.woff2', '/fonts/inter-latin-600-normal.woff2',
+  '/cutting-chai/', '/cutting-chai/chai.css', '/cutting-chai/game.js', '/cutting-chai/daily.js', '/cutting-chai/mark-icon.svg',
+  '/fonts/baloo-2-latin.woff2', '/fonts/fonts.css', '/fonts/inter-latin-400-normal.woff2', '/fonts/inter-latin-500-normal.woff2', '/fonts/inter-latin-600-normal.woff2',
   '/fonts/sora-latin-600-normal.woff2', '/fonts/sora-latin-700-normal.woff2',
 ];
 
@@ -57,7 +58,7 @@ self.addEventListener('fetch', e => {
       return res;
     }).catch(() =>
       caches.match(req).then(hit => hit || (req.mode === 'navigate'
-        ? caches.match(url.pathname.startsWith('/lineup') ? '/lineup/' : '/')
+        ? caches.match(url.pathname.startsWith('/lineup') ? '/lineup/' : url.pathname.startsWith('/cutting-chai') ? '/cutting-chai/' : '/')
         : Response.error()))
     )
   );

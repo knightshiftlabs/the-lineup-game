@@ -15,6 +15,10 @@
       "purpose": "any"
     }
   ],
+  "shortcuts": [
+    { "name": "The Lineup", "url": "/lineup/" },
+    { "name": "Cutting Chai", "url": "/cutting-chai/" }
+  ],
   "categories": [
     "games",
     "entertainment"

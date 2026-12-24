@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cutting Chai · The Game Forge</title>
+<meta name="description" content="Two friends, two odd glasses. Pour them the same chai. Five rounds, new every day.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; img-src 'self' data:; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="theme-color" content="#e8334a">
+<link rel="canonical" href="https://thegameforge.win/cutting-chai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Game Forge">
+<meta property="og:title" content="Cutting Chai">
+<meta property="og:description" content="Two friends, two odd glasses. Pour them the same chai. Five rounds, new every day.">
+<meta property="og:url" content="https://thegameforge.win/cutting-chai/">
+<meta property="og:image" content="https://thegameforge.win/cutting-chai/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two friends at a tea stall while a kettle pours chai into an oddly shaped glass">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/cutting-chai/mark-icon.svg">
+<link rel="apple-touch-icon" href="/cutting-chai/icon-180.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="preload" href="/fonts/baloo-2-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/cutting-chai/chai.css">
+</head>
+<body>
+<noscript><p>Cutting Chai needs JavaScript to pour.</p></noscript>
+<canvas id="c" aria-label="Tea stall. Hold to pour chai, let go to stop."></canvas>
+<div class="hud off" id="hud"><div id="bis" aria-hidden="true"></div><div id="score">0</div><div id="tol"></div></div>
+<div id="hint" class="off"></div>
+<div id="title">
+  <a id="hub" href="/" aria-label="The Game Forge, all games"><img src="/assets/mark.svg" alt="" width="28" height="27"></a>
+  <button id="helpb" aria-label="How to play and about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.500 8.500a3.500 3.500 0 1 1 5 3.200c-1 .5-1.500 1.200-1.500 2.300M12 18v.1"/></svg></button>
+  <h1>Cutting <br>Chai</h1>
+  <p>Two friends, two odd glasses. Give them the same chai.</p>
+  <div id="tbest"></div>
+  <div class="foot"><button class="big" id="daily">Today’s chai</button><div class="row"><button class="sm" id="play">Endless</button><button class="sm" id="bpast">Past days</button><button class="sm" id="bshelf">Shelf</button></div></div>
+</div>
+<section id="over" aria-hidden="true">
+  <p id="why"></p><p id="tip"></p><div id="minis"></div>
+  <div class="nums"><div><b id="os">0</b><span id="osl">rounds</span></div><div><b id="ob">0</b><span id="obl">best</span></div></div>
+  <div class="btns"><button class="sm lite" id="ohome">Home</button><button class="big" id="again">Again</button></div><p id="next"></p>
+</section>
+<button id="home" aria-label="Back to start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.500 5L7.500 12l7 7"/></svg></button>
+<div id="scrim"></div>
+<section class="panel" id="past" role="dialog" aria-modal="true" aria-labelledby="hp"><header><h2 id="hp">Past days</h2><button class="x" aria-label="Close"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button></header><div class="body" id="plist"></div></section>
+<section class="panel" id="shelf" role="dialog" aria-modal="true" aria-labelledby="hs"><header><h2 id="hs">Your shelf</h2><button class="x" aria-label="Close"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button></header><div class="body" id="sbody"></div></section>
+<section class="panel" id="help" role="dialog" aria-modal="true" aria-labelledby="hh"><header><h2 id="hh">How to play</h2><button class="x" aria-label="Close"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button></header><div class="body">
+<ol><li>One friend’s glass is already poured.</li><li>Hold anywhere to pour for the other friend. You can also hold the space bar.</li><li>Let go when both have the same amount of chai. The stream keeps falling for a moment, so let go early.</li></ol>
+<p>The same amount, not the same height. Wide glasses hold more than they look.</p>
+<h3>Today’s chai</h3>
+<p>Five rounds, one try, the same for everyone that day. Your result is how many millilitres you were off in total, so lower is better. Past days don’t change your streak.</p>
+<h3>Endless</h3>
+<p>Keep going until a pour isn’t fair. The margin shrinks as you go. A Barabar, within 2.5%, earns a biscuit, and a biscuit makes up for one bad pour.</p>
+<h3>About</h3>
+<p>Cutting Chai is made by KnightShift Labs for The Game Forge. The code and drawings were made mostly by Claude, an AI assistant made by Anthropic. The people in it are made up. It is not connected with any other app or business called Cutting Chai.</p>
+<p>No accounts, no ads. Your results stay in this browser.</p>
+<div class="links"><a href="/">All games</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="mailto:hello@thegameforge.win">Contact</a><a href="https://github.com/knightshiftlabs/the-lineup-game">Source</a></div>
+</div></section>
+<div id="toast" role="status"></div>
+<button id="snd" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z" fill="currentColor"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+<div class="sr" id="live" aria-live="polite"></div>
+<script type="module" src="/cutting-chai/game.js"></script>
+</body>
+</html>
