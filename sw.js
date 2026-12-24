@@ -2,14 +2,14 @@
 // Pages, scripts and puzzles: network first (asking the server whether the saved copy is current), so an update or a new
 // puzzle reaches players straight away. The saved copy is only a fallback when the player is offline.
 // Fonts: saved copy first (they never change). Anything on another website is not touched here at all.
-const CACHE = 'forge-v3';
+const CACHE = 'forge-v4';
 const SHELL = [
   '/', '/lineup/', '/privacy.html', '/terms.html', '/status.html',
-  '/assets/forge.css?v=3', '/assets/forge.js?v=3', '/assets/friends.js?v=3', '/assets/hub.css?v=3', '/assets/hub.js?v=3', '/assets/legal.css?v=3', '/assets/status.js?v=3', '/assets/mark.svg',
-  '/lineup/lineup.css?v=3', '/lineup/boot.js?v=3', '/lineup/app.js?v=3', '/lineup/line.js?v=3', '/lineup/scoring.js?v=3', '/lineup/sound.js?v=3',
+  '/assets/forge.css?v=4', '/assets/forge.js?v=4', '/assets/friends.js?v=4', '/assets/hub.css?v=4', '/assets/hub.js?v=4', '/assets/legal.css?v=4', '/assets/status.js?v=4', '/assets/mark.svg',
+  '/lineup/lineup.css?v=4', '/lineup/boot.js?v=4', '/lineup/app.js?v=4', '/lineup/line.js?v=4', '/lineup/scoring.js?v=4', '/lineup/sound.js?v=4',
   '/lineup/mark.svg', '/lineup/data/fallback.json',
-  '/cutting-chai/', '/cutting-chai/chai.css?v=3', '/cutting-chai/game.js?v=3', '/cutting-chai/daily.js?v=3', '/cutting-chai/mark-icon.svg',
-  '/fonts/fonts.css?v=3', '/fonts/inter-latin-400-normal.woff2', '/fonts/inter-latin-500-normal.woff2', '/fonts/inter-latin-600-normal.woff2',
+  '/cutting-chai/', '/cutting-chai/chai.css?v=4', '/cutting-chai/game.js?v=4', '/cutting-chai/daily.js?v=4', '/cutting-chai/mark-icon.svg',
+  '/fonts/fonts.css?v=4', '/fonts/inter-latin-400-normal.woff2', '/fonts/inter-latin-500-normal.woff2', '/fonts/inter-latin-600-normal.woff2',
   '/fonts/inter-latin-700-normal.woff2', '/assets/art-lineup.jpg', '/assets/art-chai.jpg', '/lineup/mark-icon.svg',
 ];
 

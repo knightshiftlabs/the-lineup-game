@@ -78,6 +78,15 @@ const finish = async (page, spots) => { await fill(page, spots); await page.wait
     assert.deepEqual(errors, []);
   }, browser, port);
 
+  await test("the page never gets wider than the screen while friends walk in, and the bar still sticks", async (page, base) => {
+    await page.addInitScript(() => { window.widest = 0; const f = () => { const d = document.documentElement; if (d) window.widest = Math.max(window.widest, d.scrollWidth - d.clientWidth, innerWidth - 360); requestAnimationFrame(f); }; f(); });
+    await page.goto(base + "/lineup/"); for (const s of [0, 1, 2]) await put(page, s);
+    await page.waitForTimeout(700); assert.equal(await page.evaluate(() => window.widest), 0);
+    const top = () => page.evaluate(() => document.querySelector("header").getBoundingClientRect().top), a = await top();
+    await page.evaluate(() => scrollTo(0, 200)); await page.waitForTimeout(200);
+    assert.ok(await page.evaluate(() => scrollY) > 50); assert.ok(await top() >= 0 && await top() <= a);
+  }, browser, port, { context: { viewport: { width: 360, height: 560 }, isMobile: true, hasTouch: true } });
+
   await test("one swap, and only one", async (page, base) => {
     await page.goto(base + "/lineup/"); await fill(page); await page.waitForTimeout(500);
     const a = await standing(page), tap = async n => { await page.locator(".row", { hasText: n }).click({ force: true }); await page.waitForTimeout(80); };
