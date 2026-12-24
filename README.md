@@ -1,17 +1,26 @@
 # The Game Forge
 
-Small daily games, starting with **The Lineup**: five items, one correct order, a new puzzle every day. Play it at [thegameforge.win](https://thegameforge.win).
+Small daily games. **The Lineup**: five items, one correct order. **Cutting Chai**: two friends, two odd glasses, pour them the same chai. Both are new every day. Play them at [thegameforge.win](https://thegameforge.win).
 
-Published by KnightShift Labs. The code was written mostly by Claude (an AI assistant made by Anthropic) and is reviewed and released by KnightShift Labs. Licensed under the GNU AGPL-3.0-or-later (see `LICENSE`); the name, logos and puzzles are not covered by it.
+Published by KnightShift Labs. The code was written mostly by Claude (an AI assistant made by Anthropic) and is reviewed and released by KnightShift Labs. Licensed under the GNU AGPL-3.0-or-later (see `LICENSE`); the names, logos and The Lineup's puzzles are not covered by it.
 
 ## How it works
 
 There is no server and no account. The site is plain files on GitHub Pages.
 
+### The Lineup
+
 - A scheduled GitHub Action (`.github/workflows/daily-puzzle.yml`) runs `scripts/generate-lineup.mjs` every few hours. It makes sure puzzle files exist for the next two days, asks Google's Gemini model for a puzzle, has a second Gemini pass with Google Search check the facts, and commits the result to `lineup/puzzles/`.
 - Each player's browser asks for the puzzle for **its own local date**, so the new puzzle appears at the player's own midnight. Puzzles are written two days ahead, so every time zone is covered and nobody ever waits for one to be generated.
 - If a puzzle cannot be generated, a backup from `lineup/data/fallback.json` is committed instead, so a day is never empty.
 - Stats and streaks live in the browser's local storage. Nothing about players is sent anywhere.
+
+### Cutting Chai
+
+- `cutting-chai/daily.js` turns the day number into five rounds with a seeded formula, so everyone gets the same day and nothing has to be generated or committed.
+- Day 1 is `LAUNCH` in that file (months count from 0). Changing it, the glasses, the round formula or the pour timing rewrites days people have already played. `tests/chai-daily.test.mjs` fails if a day moves.
+- Results, streaks and unlocks live in local storage under keys that start with `chai_`.
+- The stall's Holi and Diwali looks are dated per year in `FEST` in `game.js`, and are set for 2027 only.
 
 ## What is in this repository
 
@@ -19,12 +28,13 @@ There is no server and no account. The site is plain files on GitHub Pages.
 | --- | --- |
 | `index.html`, `assets/` | The hub and the shared design system (`forge.css`, `forge.js`) |
 | `lineup/` | The Lineup: page, styles, board, scoring, sound |
+| `cutting-chai/` | Cutting Chai: page, styles, game, and the day generator |
 | `lineup/puzzles/` | One JSON file per day, plus `index.json` (the archive list) |
 | `scripts/` | The daily puzzle generator and its shared rules |
 | `tests/` | Automated tests |
-| `privacy.html`, `terms.html`, `status.html` | Privacy, terms, and a page that checks the puzzles are in place |
+| `privacy.html`, `terms.html`, `status.html` | Privacy, terms, and a page that checks today's games are in place |
 | `sw.js` | Service worker (lets the site open offline) |
-| `fonts/` | Sora and Inter, hosted here (SIL Open Font License) |
+| `fonts/` | Sora, Inter and Baloo 2, hosted here (SIL Open Font License) |
 
 ## Setup (once)
 

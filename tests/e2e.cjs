@@ -189,6 +189,42 @@ const visualOrder = async page => (await page.$$eval(".row", els => els.map(e =>
     await page.waitForSelector("#checks li");
   }, browser, port, { allowConsole: true });
 
+  await test("hub links to Cutting Chai and shows today's result", async (page, base, { errors }) => {
+    await page.goto(base + "/");
+    assert.match(await page.textContent("#chai-state"), /Today's chai is ready/);
+    await page.evaluate(async () => { const m = await import("/cutting-chai/daily.js"); localStorage.setItem("chai_days", JSON.stringify({ [m.today()]: { m: [1, 1, 1, 1, 1], o: [1, 2, 3, 4, 5], v: [1, 1, 1, 1, 1], t: 1 } })); });
+    await page.reload(); await page.waitForSelector("#chai-state.done");
+    assert.match(await page.textContent("#chai-state"), /15 ml off/);
+    await page.click("#g-chai"); await page.waitForFunction(() => (document.getElementById("daily") || {}).textContent === "See today’s result", null, { timeout: 5000 });
+    assert.deepEqual(errors, []);
+  }, browser, port);
+
+  await test("Cutting Chai: all five rounds, result, copy, panels, nothing blocked by the security policy", async (page, base, { errors, requests }) => {
+    await page.goto(base + "/cutting-chai/"); await page.waitForTimeout(500);
+    await page.click("#helpb"); await page.waitForSelector("#help.on"); assert.ok(await page.isVisible("#help a[href='/privacy.html']")); await page.keyboard.press("Escape");
+    await page.waitForTimeout(500); await page.click("#daily");
+    for (let i = 0; i < 5; i++) {
+      await page.waitForFunction(n => document.getElementById("tol").textContent.includes(`round ${n} `) && document.getElementById("home").classList.contains("on"), i + 1, { timeout: 9000 });
+      await page.waitForTimeout(800); await page.mouse.move(195, 400); await page.mouse.down(); await page.waitForTimeout(1500); await page.mouse.up();
+    }
+    await page.waitForSelector("#over.on", { timeout: 9000 }); await page.waitForTimeout(700);
+    assert.match(await page.textContent("#why"), /ml off$/); assert.equal((await page.$$("#minis svg")).length, 5);
+    await page.click("#again"); await page.waitForSelector("#toast.on");
+    const text = await page.evaluate(() => navigator.clipboard.readText());
+    assert.match(text, /^Cutting Chai #\d+\n/);
+    await page.click("#ohome"); await page.waitForTimeout(500);
+    for (const b of ["#bpast", "#bshelf"]) { await page.click(b); await page.waitForSelector(".panel.on"); await page.keyboard.press("Escape"); await page.waitForTimeout(450); }
+    for (const u of requests) assert.ok(u.startsWith(base) || u.includes("cloudflareinsights"), "unexpected request: " + u);
+    assert.deepEqual(errors, []);
+  }, browser, port);
+
+  await test("Cutting Chai opens offline after one visit", async (page, base) => {
+    await page.goto(base + "/cutting-chai/"); await page.evaluate(() => navigator.serviceWorker.ready); await page.waitForTimeout(1500);
+    await page.context().setOffline(true); await page.reload();
+    await page.waitForFunction(() => /Chai #/.test(document.getElementById("tbest").textContent), null, { timeout: 8000 });
+    await page.context().setOffline(false);
+  }, browser, port, { noRoute: true, allowConsole: true, context: { serviceWorkers: "allow" } });
+
   await browser.close(); server.close();
   console.log(`\n${passed} passed`);
 })();

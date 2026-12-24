@@ -2,6 +2,7 @@
 main { padding-top: 28px; }
 .lede { margin-top: 18px; }
 .games { list-style: none; margin-top: 40px; }
+.games li + li { margin-top: 12px; }
 .game {
   display: grid; grid-template-columns: 52px 1fr 24px; align-items: center; gap: 16px; padding: 18px;
   border: 1px solid var(--rule); border-radius: 18px; background: var(--ink-2); text-decoration: none;
@@ -14,6 +15,7 @@ main { padding-top: 28px; }
 .game-name { font-family: var(--display); font-weight: 700; font-size: 1.35rem; line-height: 1.15; letter-spacing: -.02em; }
 .game-desc { color: var(--ash); font-size: .9375rem; }
 .game-state { margin-top: 6px; font-size: var(--step--1); color: #a78bfa; font-weight: 600; }
+.game-state.chai { color: #ffc53d; }
 .game-state.done { color: var(--exact); }
 .chev { width: 22px; height: 22px; color: var(--ash); transition: transform .25s var(--ease), color .2s; }
 .game:hover .chev { transform: translateX(4px); color: var(--paper); }

@@ -25,6 +25,12 @@ try {
   results.push(row("ok", "Past lineups", `${(m.dates || []).length} puzzles`));
 } catch { results.push(row("bad", "Past lineups", "Unavailable")); }
 
+try {
+  const { today: chaiDay, plan, ROUNDS } = await import("/cutting-chai/daily.js");
+  const n = chaiDay(), ok = plan(n).length === ROUNDS && (await fetch("/cutting-chai/game.js", { cache: "no-store" })).ok;
+  results.push(row(ok ? "ok" : "bad", "Cutting Chai", ok ? `Chai #${n} ready` : "Looks wrong"));
+} catch { results.push(row("bad", "Cutting Chai", "Unavailable")); }
+
 const bad = results.includes("bad");
-document.getElementById("overall").textContent = bad ? "Something needs attention. The game will use a backup puzzle if today's is missing." : "All good. Today's puzzle is ready.";
+document.getElementById("overall").textContent = bad ? "Something needs attention. The Lineup will use a backup puzzle if today's is missing." : "All good. Today's games are ready.";
 document.getElementById("when").textContent = "Checked " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
