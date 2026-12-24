@@ -1,8 +1,8 @@
 // The queue: friends arrive one at a time with a name on a card, the player gives each a spot, then the reveal.
 // Every card is a small spring, so it can be caught, thrown and nudged at any moment.
-import { haptic, reducedMotion } from "/assets/forge.js?v=4";
-import { CAST, MOOD, paintFriend } from "/assets/friends.js?v=4";
-import * as sound from "./sound.js?v=4";
+import { haptic, reducedMotion } from "/assets/forge.js?v=5";
+import { CAST, MOOD, paintFriend } from "/assets/friends.js?v=5";
+import * as sound from "./sound.js?v=5";
 
 const N = 5;
 // sizes in px; short screens (a phone with its browser bars showing) get a tighter set so all five spots stay in view
@@ -10,11 +10,11 @@ let ROW, GAP, STEP, STAGE, WAIT_Y, TOP;
 function size(short) { [ROW, GAP, STAGE] = short ? [56, 6, 118] : [68, 8, 142]; STEP = ROW + GAP; WAIT_Y = STAGE - ROW - 6; TOP = STAGE + 24; }
 const FACE_W = 62, FACE_H = 78;
 const SAY = {
-  arrive: ["Kahan jaaun?", "Mera number?", "Upar ya neeche?", "Jaldi batao!", "Main yahan hoon!"],
-  placed: ["Theek hai.", "Pakka?", "Hmm.", "Chalo.", "Dekhte hain."],
-  shoved: ["Arre!", "Thoda jagah!", "Dhakka mat do!"],
-  right: ["Bola tha na!", "Ekdum sahi!", "Shabash!", "Mast!"],
-  wrong: ["Galat line!", "Arre yaar!", "Main yahan ka hoon!", "Hato, hato!"],
+  arrive: ["Where do I go?", "Is it my turn?", "Up or down?", "Hurry up!", "I'm over here!"],
+  placed: ["Fine by me.", "You sure?", "Hmm.", "Okay then.", "We'll see."],
+  shoved: ["Hey!", "Make some room!", "No pushing!"],
+  right: ["Told you so!", "Spot on!", "Nice one!", "Yes!"],
+  wrong: ["Wrong spot!", "Oh, come on!", "I don't belong here!", "Move over!"],
 };
 const pick = a => a[Math.random() * a.length | 0];
 const slotY = i => TOP + i * STEP;
