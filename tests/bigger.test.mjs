@@ -13,15 +13,15 @@ test("the list is in order of size, names do not clash, and every picture exists
   assert.ok(C.THINGS.length > 7000);
   for (const t of C.THINGS) {
     assert.ok(t.s >= last && Number.isFinite(t.s), t.n); last = t.s;
-    assert.ok(art.has((t.pic[0] === "*" ? "_" + t.pic.slice(1) : t.pic) + ".webp"), `${t.n}: no picture ${t.pic}`);
+    assert.ok(art.has((t.pic[0] === "*" ? "ball-" + t.pic.slice(1) : t.pic) + ".webp"), `${t.n}: no picture ${t.pic}`);
     for (const a of t.a) { const k = C.clean(a); assert.ok(k, t.n); if (seen.has(k)) assert.ok(t.s / seen.get(k) > 2, `twice: ${a}`); seen.set(k, t.s); // a second meaning must be a clearly different size
       assert.ok(a.length <= 40, a); }
   }
 });
 
 test("nothing in the picture folder is unused", () => {
-  const used = new Set(C.THINGS.map(t => (t.pic[0] === "*" ? "_" + t.pic.slice(1) : t.pic) + ".webp")); used.add("land.webp");
-  assert.deepEqual([...art].filter(f => !used.has(f) && f[0] !== "_"), []);
+  const used = new Set(C.THINGS.map(t => (t.pic[0] === "*" ? "ball-" + t.pic.slice(1) : t.pic) + ".webp")); used.add("land.webp");
+  assert.deepEqual([...art].filter(f => !used.has(f) && !f.startsWith("ball-")), []);
 });
 
 test("every name finds its own thing", () => {

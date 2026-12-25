@@ -1,5 +1,5 @@
 // Checks that the puzzle files the games need are really there. Runs in the visitor's browser, against this same site.
-import { localDate, addDays } from "/assets/forge.js?v=7";
+import { localDate, addDays } from "/assets/forge.js?v=8";
 
 const list = document.getElementById("checks");
 const row = (state, label, note) => {
@@ -26,13 +26,13 @@ try {
 } catch { results.push(row("bad", "Past lineups", "Unavailable")); }
 
 try {
-  const { today: chaiDay, plan, ROUNDS } = await import("/cutting-chai/daily.js?v=7");
+  const { today: chaiDay, plan, ROUNDS } = await import("/cutting-chai/daily.js?v=8");
   const n = chaiDay(), ok = plan(n).length === ROUNDS && (await fetch("/cutting-chai/game.js", { cache: "no-store" })).ok;
   results.push(row(ok ? "ok" : "bad", "Cutting Chai", ok ? `Chai #${n} ready` : "Looks wrong"));
 } catch { results.push(row("bad", "Cutting Chai", "Unavailable")); }
 
 try {
-  const { today: day, pair } = await import("/slightly-bigger/daily.js?v=7");
+  const { today: day, pair } = await import("/slightly-bigger/daily.js?v=8");
   const n = day(), ok = pair(n).every(Boolean) && (await fetch("/slightly-bigger/things.js", { cache: "no-store" })).ok;
   results.push(row(ok ? "ok" : "bad", "Slightly Bigger", ok ? `Day ${n} ready` : "Looks wrong"));
 } catch { results.push(row("bad", "Slightly Bigger", "Unavailable")); }

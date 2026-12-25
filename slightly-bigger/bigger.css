@@ -14,7 +14,7 @@ body { position: fixed; inset: 0; font: 400 17px/1.4 var(--face); letter-spacing
 body.asleep { background: linear-gradient(#e8d2b4, #fbeedd 48%, #c48a58 48%, #b67a49); }
 [hidden] { display: none !important; }
 #c { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; opacity: 0; transition: opacity .7s; } #c.on { opacity: 1; }
-#flat { position: absolute; left: 50%; top: 40%; width: min(50vw, 30vh); transform: translate(-50%, -50%); pointer-events: none; }
+#flat { position: absolute; left: 50%; top: 40%; width: 30vh; height: 30vh; object-fit: contain; object-position: 50% 100%; transform: translate(-50%, -50%); pointer-events: none; }
 button, input { font: inherit; letter-spacing: inherit; color: inherit; border: 0; background: none; border-radius: 0; }
 button, a { cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 button { transition: transform .16s var(--out), background .2s, opacity .2s; } button:active, .round:active { transform: scale(.96); }

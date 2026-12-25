@@ -252,6 +252,7 @@ const finish = async (page, spots) => { await fill(page, spots); await page.wait
     await page.waitForFunction(() => { const c = __sb.world.things && __sb.world.things[0].card; return !c || c.material.uniforms.o.value === 1; }, null, { timeout: 9000 }); // nothing at rest is see-through
     await page.click("#b-daily");
     assert.equal(await page.evaluate(() => document.activeElement.id), "w", "the keyboard must open");
+    await page.waitForFunction(() => ["r-lo", "r-hi"].every(i => document.getElementById(i).naturalWidth > 0), null, { timeout: 5000 });
     assert.match(await say(page, "blorbo"), /don’t know “blorbo”/); await say(page, "<img src=x>"); assert.equal(await page.$$eval("#say *", e => e.length), 0);
     await say(page, "coin"); assert.match(await say(page, "coins"), /already used/); assert.match(await say(page, "ant"), /smaller/); assert.match(await say(page, "london"), /Press again/);
     await say(page, "mug"); await say(page, "Dog"); assert.equal(await page.textContent("#count"), "3");
