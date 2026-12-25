@@ -1,7 +1,7 @@
 // Slightly Bigger: screens, clock, saves and sharing. The rules are in core.js, the 3D world in world.js.
-import * as C from "./core.js?v=5";
-import { World } from "./world.js?v=5";
-import { sound, setSound, wake, rest } from "./sound.js?v=5";
+import * as C from "./core.js?v=6";
+import { World } from "./world.js?v=6";
+import { sound, setSound, wake, rest } from "./sound.js?v=6";
 
 const $ = id => document.getElementById(id), clamp = (v, a, b) => (v < a ? a : v > b ? b : v), body = document.body;
 const store = {
@@ -98,7 +98,7 @@ const save = () => { if (!run || run.over || !run.begun) return; store.set("sb_r
 let again = null, typed = "", lastBuzz = 99;
 function begin(lo, hi, extra = {}, old = null) {
   wake(); run = C.newRun(lo, hi, extra); run.fresh = [];
-  if (old) { for (const [n, s] of old.chain) { const t = C.known(n); if (t && Number.isFinite(s)) run.chain.push({ t, s, as: n }); } run.left = clamp(Number(old.left) || C.ROUND, 1, C.ROUND); run.unknown = Array.isArray(old.u) ? old.u.map(String) : []; run.begun = true; run.paused = true; }
+  if (old) { for (const [n, s] of old.chain) { const t = s > 0 && C.recall(n, s); if (t && Number.isFinite(s)) run.chain.push({ t, s, as: n }); } run.left = clamp(Number(old.left) || C.ROUND, 1, C.ROUND); run.unknown = Array.isArray(old.u) ? old.u.map(String) : []; run.begun = true; run.paused = true; }
   if (mode === "home") push(); body.dataset.mode = "play"; go("play"); again = null; typed = ""; lastBuzz = 99;
   const w = $("w"); w.value = ""; $("seen").replaceChildren(); w.focus({ preventScroll: true }); // straight away, inside the tap, or phones won't show the keyboard
   world.pace = 8.5; world.start(lo); for (const c of run.chain.slice(1)) world.add(c.t, c.s, { quiet: true, as: c.as }); world.preload(hi);
@@ -168,7 +168,7 @@ function results(fresh) {
   shareFile = null; const R = run; setTimeout(() => card(R).then(f => { if (run === R) shareFile = f; }).catch(() => {}), fresh ? 900 : 200);
 }
 const until = () => { const d = new Date(), m = Math.max(1, Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d) / 6e4)); return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : plural(m, "minute"); };
-function reopen(day) { const d = result(day), p = C.plan(day); wake(); run = C.newRun(p.lo, p.hi, { day, past: !!d.p, over: true, begun: true, was: 0 }); for (const [n, s] of d.c) { const t = C.known(n); if (t && Number.isFinite(s)) run.chain.push({ t, s, as: n }); } run.unknown = Array.isArray(d.u) ? d.u.map(String) : []; if (mode === "home") push(); world.start(run.lo); for (const c of run.chain.slice(1)) world.add(c.t, c.s, { quiet: true, as: c.as }); world.add(run.hi, run.hi.s, { quiet: true }); results(false); }
+function reopen(day) { const d = result(day), p = C.plan(day); wake(); run = C.newRun(p.lo, p.hi, { day, past: !!d.p, over: true, begun: true, was: 0 }); for (const [n, s] of d.c) { const t = s > 0 && C.recall(n, s); if (t && Number.isFinite(s)) run.chain.push({ t, s, as: n }); } run.unknown = Array.isArray(d.u) ? d.u.map(String) : []; if (mode === "home") push(); world.start(run.lo); for (const c of run.chain.slice(1)) world.add(c.t, c.s, { quiet: true, as: c.as }); world.add(run.hi, run.hi.s, { quiet: true }); results(false); }
 $("o-home").onclick = () => home();
 const replay = () => { const r = run; begin(r.lo, r.hi, r.free ? { free: true } : {}); };
 $("o-share").onclick = () => (run.day && !run.past ? share() : replay()); $("o-again").onclick = () => (run.day && !run.past ? replay() : share());
@@ -243,7 +243,7 @@ let sure = false;
 $("b-set").onclick = () => open("Settings", () => {
   const units = el("div", "line", el("span", "", "Sizes in"), seg("Sizes in", [[false, "Metres"], [true, "Feet"]], !!set.ft, v => { set.ft = v; store.set("sb_set", set); })), how = el("ol", "how", ...["You get something small to start from.", "Type something bigger, then something bigger than that.", "Fit in as many things as you can before the finish. Small steps leave more room."].map(t => el("li", "", t)));
   const wipe = el("button", "line warn", el("span", "", "Erase my progress")); sure = false; wipe.onclick = () => { if (!sure) { sure = true; wipe.firstChild.textContent = "Tap again to erase everything"; setTimeout(() => { sure = false; if (wipe.isConnected) wipe.firstChild.textContent = "Erase my progress"; }, 4000); return; } for (const k of ["sb_days", "sb_found", "sb_best", "sb_run"]) store.del(k); days = {}; found = new Set(); best = {}; paintHome(); shut(); toast("Everything is erased"); };
-  const links = el("div", "links", link("All games", "/"), link("Privacy", "/privacy.html"), link("Terms", "/terms.html"), link("Contact", "mailto:hello@thegameforge.win"), link("Source", "https://github.com/knightshiftlabs/the-lineup-game"));
+  const links = el("div", "links", link("All games", "/"), link("Privacy", "/privacy.html"), link("Terms", "/terms.html"), link("Licences", "/slightly-bigger/licences.txt"), link("Contact", "mailto:hello@thegameforge.win"), link("Source", "https://github.com/knightshiftlabs/the-lineup-game"));
   return [el("div", "list", toggle("Sound", "", "snd", () => { setSound(set.snd); if (set.snd) { wake(); setTimeout(() => sound.tap(), 60); } }), navigator.vibrate && coarse ? toggle("Vibration", "", "hap", () => buzz(20)) : null, units),
     h3("How to play"), how, P("The clock starts when you start typing and runs for 60 seconds. The daily game is the same for everyone that day, and you get one try."),
     h3("About the sizes"), P("A size is the longest side: height for a tree, length for a whale. Everyday things use a typical size, so if yours is only just too small it counts as a big one. Landmarks, planets, countries and sports balls have one size. Countries are measured across their mainland on a map, and flags stand in for them."), P("Think one is wrong, or is a word missing? Write to hello@thegameforge.win."),

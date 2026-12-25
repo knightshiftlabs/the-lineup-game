@@ -1,5 +1,6 @@
 // Slightly Bigger: the words, the sizes and the rules. No page code here, so the tests can use it too.
-import RAW from "./things.js?v=5";
+import RAW from "./things.js?v=6";
+import { LAUNCH, LOWS, HIGHS, dayOf, today, dateOf, pair } from "./daily.js?v=6";
 
 // ── every thing: { i, pic, s: longest side in metres, exact, rare, n: main name, a: all names } ──
 // "rare" ones are understood when typed but never offered as something you could have said.
@@ -7,8 +8,8 @@ export const THINGS = RAW.map((t, i) => ({ i, pic: t[0], s: t[1], exact: !!(t[2]
 
 export const clean = s => String(s).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/['’.]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
 const flat = s => s.replace(/ /g, ""), bare = s => s.replace(/^(a|an|the|some|one|my|your)\s+/, "");
-const MAP = new Map(), CALLED = new Map();
-for (const cut of [s => s, bare]) for (const t of THINGS) for (const a of t.a) { const k = flat(cut(clean(a))); if (!MAP.has(k)) { MAP.set(k, t); CALLED.set(k, a); } }
+const MAP = new Map(), CALLED = new Map(), ALSO = new Map(); // ALSO: a word with a second meaning, like turkey
+for (const cut of [s => s, bare]) for (const t of THINGS) for (const a of t.a) { const k = flat(cut(clean(a))); if (!MAP.has(k)) { MAP.set(k, t); CALLED.set(k, a); } else if (cut !== bare && MAP.get(k) !== t) { ALSO.set(k, [...(ALSO.get(k) || []), t]); } }
 const KEYS = [...MAP.keys()];
 const single = w => [w, w.replace(/ies$/, "y"), w.replace(/ves$/, "f"), w.replace(/ves$/, "fe"), w.replace(/es$/, ""), w.replace(/s$/, ""), w + "s"];
 
@@ -23,10 +24,10 @@ function slips(a, b, max) {
   }
   return p[b.length];
 }
-// { t, as, sure }: as is the name that matched, and sure is false when it had to guess at the spelling
+// { t, as, sure, also }: as is the name that matched, sure is false when it had to guess at the spelling, also lists other meanings
 export function find(text) {
   const f = flat(bare(clean(String(text).slice(0, 60)))); if (!f) return null;
-  for (const w of single(f)) if (w && MAP.has(w)) return { t: MAP.get(w), as: CALLED.get(w), sure: true };
+  for (const w of single(f)) if (w && MAP.has(w)) return { t: MAP.get(w), as: CALLED.get(w), sure: true, also: ALSO.get(w) };
   const max = f.length >= 9 ? 2 : f.length >= 5 ? 1 : 0; if (!max) return null;
   const starts = f.length >= 5 ? KEYS.filter(k => k.startsWith(f)) : [];
   let best = null, d = max + 1, tie = false;
@@ -36,6 +37,8 @@ export function find(text) {
 }
 export const get = name => { const t = MAP.get(flat(bare(clean(name)))); if (!t) throw new Error("No such thing: " + name); return t; };
 export const known = name => MAP.get(flat(bare(clean(name)))) || null;
+// from a saved game: the name as typed, and the size it had, which settles which meaning it was
+export const recall = (name, s) => { const k = flat(bare(clean(name))), t = MAP.get(k); return t ? [t, ...(ALSO.get(k) || [])].sort((a, b) => Math.abs(Math.log(a.s / s)) - Math.abs(Math.log(b.s / s)))[0] : null; };
 
 // ── names, written the way people write them ──
 export const label = (t, as) => as || t.n;
@@ -65,8 +68,11 @@ export function judge(run, text, again = null) {
   const lo = run.chain[run.chain.length - 1], hit = find(text);
   if (!clean(text)) return { k: "empty" };
   if (!hit) return { k: "unknown", text: String(text).trim().slice(0, 40) };
-  const t = hit.t;
-  const as = hit.as;
+  let t = hit.t, as = hit.as;
+  if (hit.also) { // take the smallest meaning that still fits, so "turkey" is a bird first and a country later
+    const fits = [t, ...hit.also].filter(x => x.s > lo.s && x.s < run.hi.s && !run.chain.some(c => c.t.i === x.i)).sort((a, b) => a.s - b.s)[0];
+    if (fits && fits !== t) { t = fits; as = fits.a.find(a => clean(a) === clean(as)) || as; }
+  }
   if (!hit.sure && again !== t.i) return { k: "guess", t, as };
   if (t.i === run.hi.i) return again === t.i ? { k: "finish", t } : { k: "end", t };
   if (run.chain.some(c => c.t.i === t.i)) return { k: "used", t, as };
@@ -91,16 +97,11 @@ export function review(run) {
 export const RANKS = [[0, "A big leap"], [4, "Good start"], [8, "Nicely spaced"], [12, "Sharp"], [16, "Very sharp"], [20, "Superb"], [25, "Astonishing"], [32, "Off the scale"]];
 export const rank = n => RANKS.filter(r => n >= r[0]).pop()[1];
 
-// ── the day ──
-// LAUNCH is day 1. A day's pair comes only from its number, so there is no server and everyone gets the same one.
-// Once days have been played in public, changing LAUNCH, LOWS or HIGHS rewrites them; tests/bigger.test.mjs fails if a day moves.
-export const LAUNCH = [2026, 11, 25];
-export const dayOf = d => Math.max(1, Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(...LAUNCH)) / 864e5) + 1), today = () => dayOf(new Date()), dateOf = n => new Date(LAUNCH[0], LAUNCH[1], LAUNCH[2] + n - 1, 12);
-const LOWS = ["grain of rice", "coin", "ant", "strawberry", "key", "ladybug", "button", "egg", "bee", "paper clip", "snail", "pea", "ring", "acorn", "pill", "cherry", "dice"];
-const HIGHS = ["moon", "blue whale", "mount everest", "earth", "eiffel tower", "jupiter", "statue of liberty", "sun", "titanic", "saturn", "burj khalifa", "mars", "australia"];
+// ── the day (daily.js), with things instead of names ──
+export { LAUNCH, dayOf, today, dateOf };
 const ARTICLE = { "grain of rice": "a grain of rice", coin: "a coin", ant: "an ant", strawberry: "a strawberry", key: "a key", ladybug: "a ladybug", button: "a button", egg: "an egg", bee: "a bee", "paper clip": "a paper clip", snail: "a snail", pea: "a pea", ring: "a ring", acorn: "an acorn", pill: "a pill", cherry: "a cherry", dice: "a dice", moon: "the Moon", "blue whale": "a blue whale", earth: "the Earth", "eiffel tower": "the Eiffel Tower", cat: "a cat", person: "a person", virus: "a virus", bacteria: "a bacterium", "milky way": "the Milky Way", "statue of liberty": "the Statue of Liberty", sun: "the Sun", titanic: "the Titanic", "burj khalifa": "the Burj Khalifa" };
 export const START = LOWS.map(get), FINISH = HIGHS.map(get);
-export const plan = n => ({ lo: START[(n - 1) * 5 % LOWS.length], hi: FINISH[(n - 1) * 4 % HIGHS.length] });
+export const plan = n => { const [lo, hi] = pair(n); return { lo: get(lo), hi: get(hi) }; };
 
 // ── the collection, in order of size ──
 export const SHELVES = [["Too small to see", 0, 1e-4], ["On a fingertip", 1e-4, .03], ["In your hand", .03, .3], ["Around the house", .3, 3], ["Out and about", 3, 30], ["Towering", 30, 1e3], ["On the map", 1e3, 1e5], ["Countries and beyond", 1e5, 2e7], ["Out in space", 2e7, Infinity]];

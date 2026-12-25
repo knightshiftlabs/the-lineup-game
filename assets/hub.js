@@ -1,6 +1,7 @@
 // The hub shows, for each game, whether today's puzzle has been played. Everything comes from this device.
-import { localDate, store, registerOffline, LINEUP_STATS_KEY } from "/assets/forge.js?v=5";
-import { today as chaiDay, ROUNDS } from "/cutting-chai/daily.js?v=5";
+import { localDate, store, registerOffline, LINEUP_STATS_KEY } from "/assets/forge.js?v=6";
+import { today as chaiDay, ROUNDS } from "/cutting-chai/daily.js?v=6";
+import { today as biggerDay } from "/slightly-bigger/daily.js?v=6";
 
 const s = store.get(LINEUP_STATS_KEY, null);
 const state = document.getElementById("lineup-state");
@@ -19,10 +20,15 @@ if (chai && cup && Array.isArray(cup.o) && cup.o.length > 0 && cup.o.every(Numbe
   } else chai.textContent = `Today's chai is half poured: round ${cup.o.length + 1} of ${ROUNDS}.`;
 }
 
+const bigger = document.getElementById("bigger-state"), all = store.get("sb_days", null), run = store.get("sb_run", null), mine = all && all[biggerDay()];
+const things = n => `${n} ${n === 1 ? "thing" : "things"}`;
+if (bigger && mine && Array.isArray(mine.c)) { bigger.textContent = `Played today: ${things(mine.c.length)}. A new pair tomorrow.`; bigger.classList.add("done"); }
+else if (bigger && run && run.day === biggerDay() && !run.past && Array.isArray(run.chain)) bigger.textContent = `Today's run is paused at ${things(run.chain.length)}.`;
+
 registerOffline();
 
-// Cutting Chai has its own stylesheet and does not join in the soft page-to-page fade, so skip it when going there.
+// Cutting Chai and Slightly Bigger have their own stylesheets and do not join in the soft page-to-page fade, so skip it when going to them.
 addEventListener("pageswap", e => {
   const to = e.activation && e.activation.entry && e.activation.entry.url;
-  if (e.viewTransition && to && new URL(to).pathname.startsWith("/cutting-chai/")) e.viewTransition.skipTransition();
+  if (e.viewTransition && to && /^\/(cutting-chai|slightly-bigger)\//.test(new URL(to).pathname)) e.viewTransition.skipTransition();
 });

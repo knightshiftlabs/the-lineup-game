@@ -1,7 +1,7 @@
 // The world: one 3D scene that zooms without end. Every frame is worked out from S, the true size in metres of the thing in front of you.
 // Distances run from atoms to the universe, so positions are kept in ordinary numbers here and handed to the graphics card
 // relative to the camera, in units of S.
-import * as T from "./lib/three.js?v=5";
+import * as T from "./lib/three.js?v=6";
 
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v), lerp = (a, b, t) => a + (b - a) * t;
 const step = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
