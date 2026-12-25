@@ -1,7 +1,7 @@
 // Slightly Bigger: screens, clock, saves and sharing. The rules are in core.js, the 3D world in world.js.
-import * as C from "./core.js?v=7";
-import { World } from "./world.js?v=7";
-import { sound, setSound, wake, rest } from "./sound.js?v=7";
+import * as C from "./core.js?v=8";
+import { World } from "./world.js?v=8";
+import { sound, setSound, wake, rest } from "./sound.js?v=8";
 
 const $ = id => document.getElementById(id), clamp = (v, a, b) => (v < a ? a : v > b ? b : v), body = document.body;
 const store = {
@@ -18,7 +18,7 @@ let days = store.get("sb_days", {}), found = new Set(store.get("sb_found", []).f
 const buzz = p => { if (set.hap) try { navigator.vibrate && navigator.vibrate(p); } catch {} };
 const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter(k => k !== null && k !== undefined && k !== false)); return e; };
 const ART = (typeof window.ART === "function" && window.ART) || (name => new URL(`./art/${name}.webp`, import.meta.url).href);
-const src = t => ART(t.pic[0] === "*" ? "_" + t.pic.slice(1) : t.pic);
+const src = t => ART(t.pic[0] === "*" ? "ball-" + t.pic.slice(1) : t.pic);
 const pic = (t, alt = "") => { const i = el("img"); i.src = src(t); i.alt = alt; i.decoding = "async"; i.loading = "lazy"; i.draggable = false; i.width = i.height = 50; return i; };
 const len = m => C.len(m, set.ft), Name = (t, as) => C.cap(C.label(t, as)), num = n => n.toLocaleString("en");
 const plural = (n, w) => `${num(n)} ${w}${n === 1 ? "" : "s"}`;
@@ -28,7 +28,7 @@ const spring = (e, from) => { if (!still.matches && e.animate) e.animate([{ tran
 
 // ── the world, with a plain picture instead where 3D isn't available ──
 class Plain { constructor() { this.things = []; this.pos = this.goal = 0; this.marks = []; this.L = 0; this.view = this.frame = { ground: .6, box: .3 }; this.flat = true; $("flat").hidden = false; }
-  look(f) { Object.assign(this.frame, f); $("flat").style.top = (this.frame.ground - this.frame.box / 2) * 100 + "%"; } resize() {} preload() {} peek() {} tilt() {} watch() {}
+  look(f) { Object.assign(this.frame, f); const s = $("flat").style; s.top = (this.frame.ground - this.frame.box / 2) * 100 + "%"; s.width = s.height = this.frame.box * 100 + "vh"; } resize() {} preload() {} peek() {} tilt() {} watch() {}
   start(t) { this.things = [{ t, s: t.s }]; this.pos = this.goal = 0; this.show(); } add(t, s = t.s, { as } = {}) { const o = { t, s, as }; this.things.push(o); this.pos = this.goal = this.things.length - 1; this.show(); setTimeout(() => this.onland && this.onland(o)); return o; }
   fly(s, done) { setTimeout(done, 300); } skip() {}
   show() { const o = this.things[Math.round(this.pos)]; if (o && this.seen !== o) { this.seen = o; $("flat").src = src(o.t); } }
