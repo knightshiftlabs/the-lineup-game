@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=overlays-content">
+<title>Slightly Bigger · The Game Forge</title>
+<meta name="description" content="How many things fit between a grain of rice and the Moon? Type something bigger, then something bigger than that. 60 seconds, new every day.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; img-src 'self' data:; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="theme-color" content="#c99a6c">
+<link rel="canonical" href="https://thegameforge.win/slightly-bigger/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Game Forge">
+<meta property="og:title" content="Slightly Bigger">
+<meta property="og:description" content="How many things fit between a grain of rice and the Moon? 60 seconds, new every day.">
+<meta property="og:url" content="https://thegameforge.win/slightly-bigger/">
+<meta property="og:image" content="https://thegameforge.win/slightly-bigger/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A row of things, each a little bigger than the last, under the words Slightly Bigger">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/slightly-bigger/mark-icon.svg">
+<link rel="apple-touch-icon" href="/slightly-bigger/icon-180.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="/fonts/fonts.css?v=5">
+<link rel="stylesheet" href="/slightly-bigger/bigger.css?v=5">
+</head>
+<body data-sky="light">
+<noscript><p>Slightly Bigger needs JavaScript to play.</p></noscript>
+<!--app-->
+<canvas id="c" aria-hidden="true"></canvas>
+<img id="flat" alt="" hidden>
+<div id="tags" aria-hidden="true"></div>
+
+<main id="home" class="layer on">
+  <nav class="bar"><a class="round" id="hub" href="/" aria-label="The Game Forge, all games"><img src="/assets/mark.svg" alt="" width="28" height="27"></a><span class="grow"></span><button class="round" id="b-stats" aria-label="Statistics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-6M12 19V5M19 19v-9"/></svg></button><button class="round" id="b-set" aria-label="Settings and help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500h9M19 7.500h1M4 16.500h1M11 16.500h9"/><circle cx="16" cy="7.500" r="2.600"/><circle cx="8" cy="16.500" r="2.600"/></svg></button></nav>
+  <header><h1>Slightly<br>Bigger</h1><p id="ask"></p></header>
+  <div class="foot"><p id="status"></p><button class="big" id="b-daily">Play today’s</button><div class="row"><button class="pill" id="b-prac">Practice</button><button class="pill" id="b-past">Past days</button><button class="pill" id="b-coll">Collection</button></div></div>
+</main>
+
+<section id="play" class="layer" aria-label="Game">
+  <div class="bar"><button class="round" id="b-quit" aria-label="Leave this game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></svg></button><div id="count" aria-hidden="true"><b>0</b></div><button class="round" id="clock" aria-label="Time left"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="t0" cx="22" cy="22" r="19.500"/><circle class="t1" cx="22" cy="22" r="19.500" pathLength="100"/></svg><span>60</span></button></div>
+  <form id="f" autocomplete="off"><span id="seen" aria-hidden="true"></span><label class="sr" for="w">Something bigger</label><input id="w" type="text" placeholder="Something bigger" maxlength="40" enterkeyhint="go" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="send" aria-label="Enter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.500M6 11.500l6-6 6 6"/></svg></button></form>
+  <p id="say" role="status"></p>
+  <div id="rail" aria-hidden="true"><img id="r-hi" alt=""><div id="r-line"><i id="r-fill"></i><span id="r-dots"></span></div><img id="r-lo" alt=""></div>
+</section>
+
+<section id="over" class="sheet" role="dialog" aria-modal="true" aria-labelledby="o-n" aria-hidden="true">
+  <div class="grab" aria-hidden="true"></div>
+  <p id="o-rank"></p><h2 id="o-n"></h2><p id="o-what"></p>
+  <ol id="o-chain" tabindex="0" aria-label="Your things, smallest first"></ol>
+  <div id="o-facts"></div>
+  <div class="btns"><button class="pill" id="o-home">Home</button><button class="big" id="o-share">Share</button></div>
+  <button class="link" id="o-again">Practice this again</button><p id="o-next"></p>
+</section>
+
+<div id="scrim"></div>
+<section id="panel" class="sheet tall" role="dialog" aria-modal="true" aria-labelledby="p-h" aria-hidden="true"><div class="grab" aria-hidden="true"></div><header><h2 id="p-h"></h2><button class="x" id="p-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></header><div id="p-b" class="body"></div></section>
+<div id="toast" role="status"></div>
+<div class="sr" id="live" aria-live="polite"></div>
+<!--/app-->
+<script type="module" src="/slightly-bigger/app.js?v=5"></script>
+</body>
+</html>
