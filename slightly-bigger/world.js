@@ -220,7 +220,7 @@ export class World {
       const h = o.s / S, vis = h > .0025 && h < 60 && Math.abs(x) - h < 14 * Math.max(1, W / H); o.g.visible = vis; if (!vis) return;
       if (o.falling && (!o.tex || o.tex.ok || o.tex.bad)) { let k = dt; while (k > 0) { const q = Math.min(.006, k); o.yv -= 7.5 * q; o.y += o.yv * q; k -= q; if (o.y <= 0) { o.y = 0; o.sv = o.yv * 5.2; if (!o.landed) { o.landed = true; this.puff.material.uniforms.t.value = 0; this.puffAt = o; this.onland && this.onland(o); } if (Math.abs(o.yv) < .55) { o.falling = false; o.yv = 0; } else o.yv = -o.yv * .26; } } }
       if (!this.calm) { o.sv += (-190 * o.squash - 17 * o.sv) * dt; o.squash = clamp(o.squash + o.sv * dt, -.3, .3); o.lv += (-120 * o.lean - 11 * o.lv) * dt; o.lean += o.lv * dt; }
-      const br = this.calm ? 0 : Math.sin(this.time * 1.7 + idx) * .006, qs = 1 + o.squash + br, qx = 1 - o.squash * .6 - br * .5, fr = clamp((this.time - o.born) * 2.4, 0, 1), op = o.a * clamp((h - .0025) / .01, 0, 1);
+      const br = this.calm ? 0 : Math.sin(this.time * 1.7 + idx) * .006, qs = 1 + o.squash + br, qx = 1 - o.squash * .6 - br * .5, fr = clamp((this.time - o.born) * 2.4, 0, 1), op = o.a * clamp((h - .0025) / .01, 0, 1) * (this.tall ? clamp((this.tall + .6 - h) / .6, 0, 1) : 1); // tall: on the home screen, giants wait until they won't cover the title
       o.g.position.set(x, 0, 0); o.g.renderOrder = 0;
       if (o.card) {
         const t = o.tex, ok = !!t.ok; o.card.visible = o.shadow.visible = o.blob.visible = o.mirror.visible = ok; if (!ok) return; const m = Math.max(t.w, t.h), w = h * t.w / m * qx, hh = h * t.h / m * qs, y = o.y * h, lift = clamp(1 - o.y * 1.5, 0, 1);

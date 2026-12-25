@@ -90,7 +90,7 @@ function paintHome() {
 }
 function home(back) {
   if (mode !== "home" && !back) unpush(); if (run && !run.over) save(); run = null; world.auto = null; $("w").blur(); go("home"); paintHome(); layout();
-  world.start(DEMO[0]); for (const t of DEMO.slice(1)) world.add(t, t.s, { quiet: true }); world.pos = world.goal = demoAt; world.vel = 0; world.pace = 2.3; demoT = 0; DEMO.forEach(t => world.preload(t));
+  world.start(DEMO[0]); for (const t of DEMO.slice(1)) world.add(t, t.s, { quiet: true }); world.pos = world.goal = demoAt; world.vel = 0; world.pace = 2.3; world.tall = .9; demoT = 0; DEMO.forEach(t => world.preload(t));
 }
 
 // ── playing ──
@@ -101,7 +101,7 @@ function begin(lo, hi, extra = {}, old = null) {
   if (old) { for (const [n, s] of old.chain) { const t = s > 0 && C.recall(n, s); if (t && Number.isFinite(s)) run.chain.push({ t, s, as: n }); } run.left = clamp(Number(old.left) || C.ROUND, 1, C.ROUND); run.unknown = Array.isArray(old.u) ? old.u.map(String) : []; run.begun = true; run.paused = true; }
   if (mode === "home") push(); body.dataset.mode = "play"; go("play"); again = null; typed = ""; lastBuzz = 99;
   const w = $("w"); w.value = ""; $("seen").replaceChildren(); w.focus({ preventScroll: true }); // straight away, inside the tap, or phones won't show the keyboard
-  world.pace = 8.5; world.start(lo); for (const c of run.chain.slice(1)) world.add(c.t, c.s, { quiet: true, as: c.as }); world.preload(hi);
+  world.pace = 8.5; world.tall = 0; world.start(lo); for (const c of run.chain.slice(1)) world.add(c.t, c.s, { quiet: true, as: c.as }); world.preload(hi);
   $("r-lo").src = src(lo); $("r-hi").src = src(hi); $("clock").classList.toggle("free", !!run.free); if (run.free) $("clock").replaceChildren("Finish"); else if (!$("clock").querySelector("svg")) $("clock").replaceChildren(...ring.map(x => x.cloneNode(true)));
   $("clock").setAttribute("aria-label", run.free ? "Finish" : "Time left"); $("play").querySelector("#clock").tabIndex = run.free ? 0 : -1;
   count(); clock(); layout(); say(old ? "Carry on when you’re ready" : `Type something bigger than ${C.the(lo)}`);
@@ -119,8 +119,12 @@ $("w").addEventListener("input", () => {
 });
 const clearWord = () => { $("w").value = ""; typed = ""; again = null; $("seen").dataset.i = ""; $("seen").replaceChildren(); };
 const wrong = text => { say(text, true); sound.no(); buzz([18, 40, 18]); const f = $("f"); f.classList.remove("no"); void f.offsetWidth; f.classList.add("no"); clearWord(); };
-$("f").addEventListener("submit", e => {
-  e.preventDefault(); if (!run || run.over || mode !== "play") return; wake(); const w = $("w"); w.focus({ preventScroll: true }); const r = C.judge(run, w.value, again); if (r.k !== "empty") { run.begun = true; run.paused = false; }
+// Enter and the button are handled directly: some places that show the game in a frame block forms. The form is the fallback.
+$("w").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); if (!e.repeat) enter(); } });
+$("send").addEventListener("click", e => { e.preventDefault(); enter(); });
+$("f").addEventListener("submit", e => { e.preventDefault(); enter(); });
+function enter() {
+  if (!run || run.over || mode !== "play") return; wake(); const w = $("w"); w.focus({ preventScroll: true }); const r = C.judge(run, w.value, again); if (r.k !== "empty") { run.begun = true; run.paused = false; }
   if (r.k === "ok") {
     const last = run.chain[run.chain.length - 1]; run.chain.push({ t: r.t, s: r.s, as: r.as }); if (!found.has(r.t.n)) { found.add(r.t.n); run.fresh.push(r.t.n); store.set("sb_found", [...found]); }
     clearWord(); count(true); world.add(r.t, r.s, { as: r.as }); if (r.by > 30) sound.leap(r.by); if (world.calm) landed(); save();
@@ -135,7 +139,7 @@ $("f").addEventListener("submit", e => {
   else if (r.k === "small") { const x = r.t; if (r.by < 26) world.peek(x); wrong(`${Name(x, r.as)} is smaller: ${len(x.s)}`); }
   else if (r.k === "same") wrong(`${Name(r.t, r.as)} is the same size`);
   else if (r.k === "over") wrong(`${Name(r.t, r.as)} is bigger than ${C.the(run.hi)}`);
-});
+}
 const landed = o => { if (mode !== "play") return; const c = run && run.chain[run.chain.length - 1]; if (!c || o && o.t !== c.t) return; sound.land(Math.log10(c.s), run.chain.length - 2); buzz(clamp(Math.round(8 + Math.log10(c.s) * 3), 8, 34)); };
 world.onland = landed; world.onpass = i => { if (mode === "fly" && run) { const n = clamp(i, 0, C.score(run)); $("count").firstElementChild.textContent = n; sound.pass(i); buzz(6); } };
 $("send").addEventListener("pointerdown", e => e.preventDefault()); // keeps the keyboard open
@@ -163,7 +167,7 @@ function results(fresh) {
   if (run.unknown.length) facts.push(el("p", "", b("Words I didn’t know: "), [...new Set(run.unknown)].slice(0, 8).join(", ") + "."));
   $("o-facts").replaceChildren(...facts);
   $("o-share").textContent = daily ? "Share" : "Play again"; $("o-again").textContent = daily ? "Play this pair again" : "Share"; const s = streak(); $("o-next").textContent = daily ? `${s > 1 ? `${s}-day streak. ` : ""}Next one in ${until()}.` : "";
-  world.pace = 8.5; if (mode !== "over" && mode !== "home") go("over"); else go("over"); $("over").scrollTop = 0; const ch = $("o-chain"); requestAnimationFrame(() => { ch.scrollLeft = 0; if (fresh && n > 4 && !still.matches) { ch.scrollLeft = ch.scrollWidth; ch.scrollTo({ left: 0, behavior: "smooth" }); } });
+  world.pace = 8.5; world.tall = 0; if (mode !== "over" && mode !== "home") go("over"); else go("over"); $("over").scrollTop = 0; const ch = $("o-chain"); requestAnimationFrame(() => { ch.scrollLeft = 0; if (fresh && n > 4 && !still.matches) { ch.scrollLeft = ch.scrollWidth; ch.scrollTo({ left: 0, behavior: "smooth" }); } });
   if (fresh) { sound.end(n > 11); buzz([12, 50, 24]); spring($("o-n"), "scale(.8)"); } $("live").textContent = `${n} ${$("o-what").textContent}. ${C.rank(n)}.`; $("over").tabIndex = -1; $("over").focus({ preventScroll: true });
   shareFile = null; const R = run; setTimeout(() => card(R).then(f => { if (run === R) shareFile = f; }).catch(() => {}), fresh ? 900 : 200);
 }
