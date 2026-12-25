@@ -1,6 +1,6 @@
 // Slightly Bigger: the words, the sizes and the rules. No page code here, so the tests can use it too.
-import RAW from "./things.js?v=6";
-import { LAUNCH, LOWS, HIGHS, dayOf, today, dateOf, pair } from "./daily.js?v=6";
+import RAW from "./things.js?v=7";
+import { LAUNCH, LOWS, HIGHS, dayOf, today, dateOf, pair } from "./daily.js?v=7";
 
 // ── every thing: { i, pic, s: longest side in metres, exact, rare, n: main name, a: all names } ──
 // "rare" ones are understood when typed but never offered as something you could have said.
