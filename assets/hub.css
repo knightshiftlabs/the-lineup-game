@@ -24,7 +24,8 @@ main { padding-top: clamp(40px, 8vw, 88px); }
 .tile-go { padding: 0 18px; min-height: 36px; display: grid; place-items: center; border-radius: 18px; background: rgba(255, 255, 255, .94); color: #1d1d1f; font-weight: 600; font-size: .9375rem; }
 .soon { margin-top: 28px; color: var(--ash); }
 
-@media (min-width: 720px) { .games { grid-template-columns: 1fr 1fr; } .tile { aspect-ratio: 4 / 5; } }
+@media (min-width: 720px) { .games { grid-template-columns: 1fr 1fr; } .tile { aspect-ratio: 4 / 5; }
+  .games li:last-child:nth-child(odd) { grid-column: 1 / -1; } .games li:last-child:nth-child(odd) .tile { aspect-ratio: 2 / 1; } } /* an odd one out at the end gets the full width */
 @media (hover: hover) and (pointer: fine) {
   .tile:hover { transform: translateY(-2px); box-shadow: var(--lift-2); }
   .tile:hover .tile-art { transform: scale(1.025); }
@@ -34,6 +35,6 @@ main { padding-top: clamp(40px, 8vw, 88px); }
 /* one entrance, once: the words, then the games */
 @media (prefers-reduced-motion: no-preference) {
   .title, .lede, .games li { animation: rise .7s var(--ease) both; }
-  .lede { animation-delay: .06s; } .games li:nth-child(1) { animation-delay: .12s; } .games li:nth-child(2) { animation-delay: .17s; }
+  .lede { animation-delay: .06s; } .games li:nth-child(1) { animation-delay: .12s; } .games li:nth-child(2) { animation-delay: .17s; } .games li:nth-child(3) { animation-delay: .21s; }
   @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 }

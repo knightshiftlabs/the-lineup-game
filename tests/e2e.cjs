@@ -3,7 +3,7 @@ const http = require("http"), fs = require("fs"), path = require("path"), assert
 const { chromium } = require("playwright");
 
 const ROOT = path.resolve(__dirname, "..");
-const MIME = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".png": "image/png" };
+const MIME = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".webp": "image/webp", ".jpg": "image/jpeg", ".txt": "text/plain", ".png": "image/png" };
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(req.url.split("?")[0]); if (p.endsWith("/")) p += "index.html";
   const f = path.join(ROOT, p);
@@ -241,6 +241,51 @@ const finish = async (page, spots) => { await fill(page, spots); await page.wait
     await page.waitForFunction(() => /Chai #/.test(document.getElementById("tbest").textContent), null, { timeout: 8000 });
     await page.context().setOffline(false);
   }, browser, port, { noRoute: true, allowConsole: true, context: { serviceWorkers: "allow" } });
+
+  // ── Slightly Bigger ── (?test gives these tests a handle on the clock)
+  const say = async (page, word) => { await page.fill("#w", word); await page.keyboard.press("Enter"); await page.waitForTimeout(60); return page.textContent("#say"); };
+  const still = { reducedMotion: "reduce" };
+  const over = page => page.waitForSelector("#over.on", { timeout: 20000 });
+
+  await test("Slightly Bigger: a whole daily run, saved half way, shared, and back on the hub", async (page, base, { errors, requests }) => {
+    await page.goto(base + "/slightly-bigger/?test"); await page.click("#b-daily");
+    assert.equal(await page.evaluate(() => document.activeElement.id), "w", "the keyboard must open");
+    assert.match(await say(page, "blorbo"), /don’t know “blorbo”/); await say(page, "<img src=x>"); assert.equal(await page.$$eval("#say *", e => e.length), 0);
+    await say(page, "coin"); assert.match(await say(page, "coins"), /already used/); assert.match(await say(page, "ant"), /smaller/); assert.match(await say(page, "london"), /Press again/);
+    await say(page, "mug"); await say(page, "Dog"); assert.equal(await page.textContent("#count"), "3");
+    await page.goto(base + "/"); await page.waitForFunction(() => /paused at 3 things/.test(document.getElementById("bigger-state").textContent));
+    await page.goto(base + "/slightly-bigger/?test"); await page.waitForFunction(() => document.getElementById("b-daily").textContent === "Carry on"); await page.click("#b-daily"); assert.equal(await page.textContent("#count"), "3");
+    await say(page, "house"); await page.evaluate(() => { __sb.run.left = .1; }); await over(page);
+    assert.equal(await page.textContent("#o-n"), "4"); assert.equal(await page.$$eval("#o-chain li", e => e.length), 6);
+    await page.click("#o-share"); await page.waitForSelector("#toast.on"); assert.match(await page.evaluate(() => navigator.clipboard.readText()), /^Slightly Bigger #\d+\n4 things between /);
+    await page.click("#o-home"); await page.waitForTimeout(200); assert.equal(await page.textContent("#b-daily"), "See today’s result");
+    await page.goto(base + "/"); await page.waitForSelector("#bigger-state.done"); assert.match(await page.textContent("#bigger-state"), /4 things/);
+    for (const u of requests) assert.ok(u.startsWith(base) || u.startsWith("data:") || u.startsWith("blob:") || u.includes("cloudflareinsights"), "unexpected request: " + u);
+    assert.deepEqual(errors, []);
+  }, browser, port, { context: still });
+
+  await test("Slightly Bigger: panels, practice without a clock, and the back button", async (page, base, { errors }) => {
+    await page.goto(base + "/slightly-bigger/?test");
+    for (const b of ["#b-stats", "#b-coll", "#b-past", "#b-set"]) { await page.click(b); await page.waitForSelector("#panel.on"); await page.keyboard.press("Escape"); await page.waitForSelector("#panel:not(.on)", { state: "attached" }); }
+    await page.click("#b-prac"); await page.click("text=No clock"); await page.locator("#p-b .stick button").click(); assert.equal(await page.textContent("#clock"), "Finish");
+    await say(page, "mug"); await page.waitForTimeout(400); assert.equal(await page.evaluate(() => __sb.run.left), 60);
+    await page.goBack(); await page.waitForTimeout(200); assert.equal(await page.evaluate(() => __sb.mode), "home");
+    assert.deepEqual(errors, []);
+  }, browser, port, { context: still });
+
+  await test("Slightly Bigger: survives broken saves and blocked storage", async (page, base, { errors }) => {
+    await page.addInitScript(() => { try { localStorage.setItem("sb_days", '{"1":5,"2":{"c":"x"}}'); localStorage.setItem("sb_found", "{}"); localStorage.setItem("sb_run", '{"lo":"coin","chain":7}'); localStorage.setItem("sb_set", "[]"); } catch {} Object.defineProperty(window, "sessionStorage", { get() { throw new Error("no"); } }); });
+    await page.goto(base + "/slightly-bigger/?test"); await page.click("#b-stats"); await page.keyboard.press("Escape"); await page.click("#b-daily"); await say(page, "coin"); assert.equal(await page.textContent("#count"), "1");
+    const p2 = await page.context().newPage(); p2.on("pageerror", e => errors.push(e.message)); await p2.addInitScript(() => Object.defineProperty(window, "localStorage", { get() { throw new Error("no"); } }));
+    await p2.goto(base + "/slightly-bigger/?test"); await p2.click("#b-daily"); await say(p2, "coin"); assert.equal(await p2.textContent("#count"), "1");
+    assert.deepEqual(errors, []);
+  }, browser, port, { context: still });
+
+  await test("Slightly Bigger opens offline after one visit", async (page, base) => {
+    await page.goto(base + "/slightly-bigger/?test"); await page.evaluate(() => navigator.serviceWorker.register("/sw.js").then(() => navigator.serviceWorker.ready)); await page.waitForTimeout(2500);
+    await page.context().setOffline(true); await page.reload(); await page.click("#b-daily"); await say(page, "coin"); assert.equal(await page.textContent("#count"), "1");
+    await page.context().setOffline(false);
+  }, browser, port, { noRoute: true, allowConsole: true, context: { serviceWorkers: "allow", ...still } });
 
   await browser.close(); server.close();
   console.log(`\n${passed} passed`);
