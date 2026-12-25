@@ -1,8 +1,8 @@
 // The queue: friends arrive one at a time with a name on a card, the player gives each a spot, then the reveal.
 // Every card is a small spring, so it can be caught, thrown and nudged at any moment.
-import { haptic, reducedMotion } from "/assets/forge.js?v=6";
-import { CAST, MOOD, paintFriend } from "/assets/friends.js?v=6";
-import * as sound from "./sound.js?v=6";
+import { haptic, reducedMotion } from "/assets/forge.js?v=7";
+import { CAST, MOOD, paintFriend } from "/assets/friends.js?v=7";
+import * as sound from "./sound.js?v=7";
 
 const N = 5;
 // sizes in px; short screens (a phone with its browser bars showing) get a tighter set so all five spots stay in view

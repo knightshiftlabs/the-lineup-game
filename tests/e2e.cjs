@@ -248,7 +248,9 @@ const finish = async (page, spots) => { await fill(page, spots); await page.wait
   const over = page => page.waitForSelector("#over.on", { timeout: 20000 });
 
   await test("Slightly Bigger: a whole daily run, saved half way, shared, and back on the hub", async (page, base, { errors, requests }) => {
-    await page.goto(base + "/slightly-bigger/?test"); await page.click("#b-daily");
+    await page.goto(base + "/slightly-bigger/?test"); assert.equal(await page.textContent("#b-daily"), "Play today’s game");
+    await page.waitForFunction(() => { const c = __sb.world.things && __sb.world.things[0].card; return !c || c.material.uniforms.o.value === 1; }, null, { timeout: 9000 }); // nothing at rest is see-through
+    await page.click("#b-daily");
     assert.equal(await page.evaluate(() => document.activeElement.id), "w", "the keyboard must open");
     assert.match(await say(page, "blorbo"), /don’t know “blorbo”/); await say(page, "<img src=x>"); assert.equal(await page.$$eval("#say *", e => e.length), 0);
     await say(page, "coin"); assert.match(await say(page, "coins"), /already used/); assert.match(await say(page, "ant"), /smaller/); assert.match(await say(page, "london"), /Press again/);

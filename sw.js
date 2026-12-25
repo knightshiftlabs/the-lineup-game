@@ -2,15 +2,15 @@
 // Pages, scripts and puzzles: network first (asking the server whether the saved copy is current), so an update or a new
 // puzzle reaches players straight away. The saved copy is only a fallback when the player is offline.
 // Fonts and Slightly Bigger's pictures: saved copy first (they never change; a release clears them). Anything on another website is not touched here at all.
-const CACHE = 'forge-v6';
+const CACHE = 'forge-v7';
 const SHELL = [
   '/', '/lineup/', '/privacy.html', '/terms.html', '/status.html',
-  '/assets/forge.css?v=6', '/assets/forge.js?v=6', '/assets/friends.js?v=6', '/assets/hub.css?v=6', '/assets/hub.js?v=6', '/assets/legal.css?v=6', '/assets/status.js?v=6', '/assets/mark.svg',
-  '/lineup/lineup.css?v=6', '/lineup/boot.js?v=6', '/lineup/app.js?v=6', '/lineup/line.js?v=6', '/lineup/scoring.js?v=6', '/lineup/sound.js?v=6',
+  '/assets/forge.css?v=7', '/assets/forge.js?v=7', '/assets/friends.js?v=7', '/assets/hub.css?v=7', '/assets/hub.js?v=7', '/assets/legal.css?v=7', '/assets/status.js?v=7', '/assets/mark.svg',
+  '/lineup/lineup.css?v=7', '/lineup/boot.js?v=7', '/lineup/app.js?v=7', '/lineup/line.js?v=7', '/lineup/scoring.js?v=7', '/lineup/sound.js?v=7',
   '/lineup/mark.svg', '/lineup/data/fallback.json',
-  '/cutting-chai/', '/cutting-chai/chai.css?v=6', '/cutting-chai/game.js?v=6', '/cutting-chai/daily.js?v=6', '/cutting-chai/mark-icon.svg',
-  '/slightly-bigger/', '/slightly-bigger/bigger.css?v=6', '/slightly-bigger/app.js?v=6', '/slightly-bigger/core.js?v=6', '/slightly-bigger/daily.js?v=6', '/slightly-bigger/things.js?v=6', '/slightly-bigger/world.js?v=6', '/slightly-bigger/sound.js?v=6', '/slightly-bigger/lib/three.js?v=6', '/slightly-bigger/mark-icon.svg', '/slightly-bigger/art/land.webp',
-  '/fonts/fonts.css?v=6', '/fonts/inter-latin-400-normal.woff2', '/fonts/inter-latin-500-normal.woff2', '/fonts/inter-latin-600-normal.woff2',
+  '/cutting-chai/', '/cutting-chai/chai.css?v=7', '/cutting-chai/game.js?v=7', '/cutting-chai/daily.js?v=7', '/cutting-chai/mark-icon.svg',
+  '/slightly-bigger/', '/slightly-bigger/bigger.css?v=7', '/slightly-bigger/app.js?v=7', '/slightly-bigger/core.js?v=7', '/slightly-bigger/daily.js?v=7', '/slightly-bigger/things.js?v=7', '/slightly-bigger/world.js?v=7', '/slightly-bigger/sound.js?v=7', '/slightly-bigger/lib/three.js?v=7', '/slightly-bigger/mark-icon.svg', '/slightly-bigger/art/land.webp',
+  '/fonts/fonts.css?v=7', '/fonts/inter-latin-400-normal.woff2', '/fonts/inter-latin-500-normal.woff2', '/fonts/inter-latin-600-normal.woff2',
   '/fonts/inter-latin-700-normal.woff2', '/assets/art-lineup.jpg', '/assets/art-chai.jpg', '/assets/art-bigger.jpg', '/assets/art-bigger-wide.jpg', '/lineup/mark-icon.svg',
 ];
 

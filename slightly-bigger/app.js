@@ -1,7 +1,7 @@
 // Slightly Bigger: screens, clock, saves and sharing. The rules are in core.js, the 3D world in world.js.
-import * as C from "./core.js?v=6";
-import { World } from "./world.js?v=6";
-import { sound, setSound, wake, rest } from "./sound.js?v=6";
+import * as C from "./core.js?v=7";
+import { World } from "./world.js?v=7";
+import { sound, setSound, wake, rest } from "./sound.js?v=7";
 
 const $ = id => document.getElementById(id), clamp = (v, a, b) => (v < a ? a : v > b ? b : v), body = document.body;
 const store = {
@@ -9,7 +9,10 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }, del(k) { try { localStorage.removeItem(k); } catch {} },
 };
 const still = matchMedia("(prefers-reduced-motion: reduce)"), coarse = matchMedia("(pointer: coarse)").matches;
-const set = { snd: true, hap: true, ft: /^en-US|^en-LR|^my/.test(navigator.language || ""), ...store.get("sb_set", {}) };
+// feet only where people use them: many browsers elsewhere say "en-US", so go by the time zone
+let zone = ""; try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch {}
+const US = /^(US\/|America\/(New_York|Detroit|Kentucky|Indiana|Chicago|Menominee|North_Dakota|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Nome|Adak)|Pacific\/Honolulu)/;
+const set = { snd: true, hap: true, ft: US.test(zone), ...store.get("sb_set", {}) };
 setSound(set.snd);
 let days = store.get("sb_days", {}), found = new Set(store.get("sb_found", []).filter(n => typeof n === "string")), best = store.get("sb_best", {});
 const buzz = p => { if (set.hap) try { navigator.vibrate && navigator.vibrate(p); } catch {} };
@@ -85,12 +88,12 @@ let shownDay = 0;
 function paintHome() {
   const n = shownDay = C.today(), p = C.plan(n), r = live(), d = result(n), s = streak(), half = r && r.day === n && !r.past;
   $("ask").textContent = `How many things fit between ${C.the(p.lo)} and ${C.the(p.hi)}?`;
-  $("b-daily").textContent = d ? "See today’s result" : half ? "Carry on" : "Play today’s";
+  $("b-daily").textContent = d ? "See today’s result" : half ? "Carry on" : "Play today’s game";
   $("status").textContent = d ? `${plural(d.c.length, "thing")} today${s > 1 ? ` · ${s}-day streak` : ""}` : half ? `${r.chain.length} so far, ${Math.ceil(r.left)} seconds left` : s > 0 ? `Day ${n} · ${s}-day streak` : `Day ${n} · 60 seconds`;
 }
 function home(back) {
   if (mode !== "home" && !back) unpush(); if (run && !run.over) save(); run = null; world.auto = null; $("w").blur(); go("home"); paintHome(); layout();
-  world.start(DEMO[0]); for (const t of DEMO.slice(1)) world.add(t, t.s, { quiet: true }); world.pos = world.goal = demoAt; world.vel = 0; world.pace = 2.3; world.tall = .9; demoT = 0; DEMO.forEach(t => world.preload(t));
+  world.start(DEMO[0]); for (const t of DEMO.slice(1)) world.add(t, t.s, { quiet: true }); world.pos = world.goal = demoAt; world.vel = 0; world.pace = 2.3; world.tall = 1.08; demoT = 0; DEMO.forEach(t => world.preload(t));
 }
 
 // ── playing ──

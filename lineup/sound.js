@@ -1,5 +1,5 @@
 // Small sound effects made with the browser's own audio. The player's choice is remembered on the device.
-import { store } from "/assets/forge.js?v=6";
+import { store } from "/assets/forge.js?v=7";
 
 const KEY = "forge_sound";
 let ctx = null;
