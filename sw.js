@@ -11,7 +11,7 @@ const SHELL = [
   '/cutting-chai/', '/cutting-chai/chai.css?v=6', '/cutting-chai/game.js?v=6', '/cutting-chai/daily.js?v=6', '/cutting-chai/mark-icon.svg',
   '/slightly-bigger/', '/slightly-bigger/bigger.css?v=6', '/slightly-bigger/app.js?v=6', '/slightly-bigger/core.js?v=6', '/slightly-bigger/daily.js?v=6', '/slightly-bigger/things.js?v=6', '/slightly-bigger/world.js?v=6', '/slightly-bigger/sound.js?v=6', '/slightly-bigger/lib/three.js?v=6', '/slightly-bigger/mark-icon.svg', '/slightly-bigger/art/land.webp',
   '/fonts/fonts.css?v=6', '/fonts/inter-latin-400-normal.woff2', '/fonts/inter-latin-500-normal.woff2', '/fonts/inter-latin-600-normal.woff2',
-  '/fonts/inter-latin-700-normal.woff2', '/assets/art-lineup.jpg', '/assets/art-chai.jpg', '/assets/art-bigger.jpg', '/lineup/mark-icon.svg',
+  '/fonts/inter-latin-700-normal.woff2', '/assets/art-lineup.jpg', '/assets/art-chai.jpg', '/assets/art-bigger.jpg', '/assets/art-bigger-wide.jpg', '/lineup/mark-icon.svg',
 ];
 
 self.addEventListener('install', e => {

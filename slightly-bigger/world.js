@@ -134,7 +134,9 @@ export class World {
   // ── pictures ──
   #image(name) { // decoded off the main thread, then handed over; until then the thing is simply not drawn
     const t = new T.Texture(); t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.colorSpace = T.NoColorSpace; t.anisotropy = 4;
-    const im = new Image(); im.decoding = "async"; t.ready = new Promise(res => { im.onload = () => { t.image = im; t.w = im.naturalWidth; t.h = im.naturalHeight; t.needsUpdate = true; t.ok = true; res(true); }; im.onerror = () => { t.bad = true; res(false); }; }); im.src = typeof this.art === "function" ? this.art(name) : this.art + name + ".webp"; return t;
+    const im = new Image(); im.decoding = "async"; t.ready = new Promise(res => { im.onload = () => { t.image = im; t.w = im.naturalWidth; t.h = im.naturalHeight; t.needsUpdate = true; t.ok = true; res(true); }; im.onerror = () => { t.bad = true; res(false); }; }); const url = typeof this.art === "function" ? this.art(name) : this.art + name + ".webp";
+    if (window.ART_BY_FETCH) fetch(url).then(r => (r.ok ? r.blob() : Promise.reject())).then(b => { im.src = URL.createObjectURL(b); }).catch(() => { im.src = url; }); else im.src = url; // the first way is for previews that run in a sandbox
+    return t;
   }
   #tex = new Map();
   texture(name) { let t = this.#tex.get(name); if (!t) { if (this.#tex.size > 90) { const used = new Set(this.things.map(x => x.t && x.t.pic)); for (const [k, v] of this.#tex) if (!used.has(k)) { v.dispose(); this.#tex.delete(k); if (this.#tex.size < 60) break; } } t = this.#image(name); this.#tex.set(name, t); } return t; }
